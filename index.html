@@ -757,6 +757,7 @@ details.hist[open] summary{margin-bottom:10px}
 .modosIntro{margin:0 0 12px;font-weight:600;color:#E0E7FF}
 .modoL{margin-top:3px;color:#CBD5E1}
 #pDnd #liAir{display:block;margin-top:16px}
+#pDnd{max-height:62vh;overflow-y:auto;-webkit-overflow-scrolling:touch} /* v42.25: el texto de abajo no se corta */
 #prepAir:empty{display:none}
 #prepAir{display:block;margin-top:6px}
 .lico{width:58px;height:50px;border-radius:16px;border:1px solid #475569;background:#1E293B;font-size:22px;color:#94A3B8;padding:0}
@@ -1791,11 +1792,6 @@ body.pl-on .wrap{padding-bottom:calc(var(--plh, 190px) + 12px)}
     <div class="prhist"><div class="prhh"><b>📋 Historial de pruebas <small id="prN"></small></b><button type="button" class="mute" id="prEnviar">📋 Copiar</button></div><div id="prHist"></div></div>
   </div>
   <div class="inner">
-    <div class="lgrupo">
-    <div class="lsens" id="lsens">Sensibilidad <button data-v="20">Baja</button><button data-v="15">Normal</button><button data-v="10">Alta</button></div>
-    <div class="lmrow"><div class="meter"><i id="lvl"></i></div><button type="button" id="lsensI" aria-label="Qué mide la sensibilidad">i</button></div>
-    <div class="lhint">Haz una prueba hablando: si la barra pasa la raya, se graba.</div>
-    </div>
     <div class="duofila">
       <div class="duo"><button type="button" id="audiBtn" hidden><span class="duoic">🎧</span>Prueba auricular<small id="audiSub">conéctalo primero</small></button><button type="button" class="linfo" id="audiInfo" aria-label="Para qué sirve" hidden>i</button></div>
       <div class="duo"><button type="button" id="levBtn"><span class="duoic">🚶</span>Me levanté<small id="levN"></small></button><button type="button" class="linfo" id="levInfo" aria-label="Para qué sirve">i</button></div>
@@ -1822,6 +1818,11 @@ body.pl-on .wrap{padding-bottom:calc(var(--plh, 190px) + 12px)}
     </div>
     <div class="warn" id="lwarn" hidden></div>
     <button id="stopBtn">☀️ Fin monitoreo sueño<span class="tres"><i></i><i></i><i></i></span></button>
+    <div class="lgrupo">
+    <div class="lsens" id="lsens">Sensibilidad <button data-v="20">Baja</button><button data-v="15">Normal</button><button data-v="10">Alta</button></div>
+    <div class="lmrow"><div class="meter"><i id="lvl"></i></div><button type="button" id="lsensI" aria-label="Qué mide la sensibilidad">i</button></div>
+    <div class="lhint">Haz una prueba hablando: si la barra pasa la raya, se graba.</div>
+    </div>
   </div>
 </div>
 
@@ -1887,7 +1888,7 @@ if (TRAD) {
     if (op) { cierra(); if (window.__nocheEnCurso?.()) return; try { localStorage.setItem('ronquino-idioma', op.dataset.l); } catch {} location.reload(); return; }
     if (e.target.closest('.idActual')) { const ab = !s.classList.contains('abierto'); cierra(); if (ab) { s.classList.add('abierto'); s.querySelector('.idLista').hidden = false; s.querySelector('.idActual').setAttribute('aria-expanded', 'true'); } }
   }); }
-const VERSION = 'v42.24'; // v42.24: versión web y app abajo de Inicio. v42.23: la Luna ya no silencia la música de fondo (app 5.10). v42.22: «Quitarlo ya» de la luna (app 5.9); botón «Activar» con su icono; tiempo corto en una línea. v42.21: cartel activo: icono de línea + «hasta las …» en una línea y «Quitarlo ya» debajo. v42.20: al abrir la app ya no se enciende sola una alarma apagada. v42.19: textos de Luna y Avión más cortos; iconos de línea en la cabecera de No molestar. v42.18: quitar el avión abre su pantalla y el cartel sigue «activo» hasta que se quita; «durante 1 hora» en otro renglón. v42.17: ventana del tiempo con total amarillo y centrado; luna y avión de línea en Inicio. v42.16: Luna = silencio total (app 5.8): solo suena tu despertador. v42.15: No molestar: tiempo con borde y lápiz, junto al modo; avión dice «Actívalo en la siguiente pantalla». v42.14: No molestar aclara qué pasa con las alarmas. v42.13: vuelven Música, Audios y Audio personalizado (se habían borrado sin querer). v42.12: No molestar explica Luna y Avión. v42.11: Despertadores y No molestar contraídos; tiempo y cambio en una ventana aparte. v42.10: en la web se ocultan No molestar y modo avión (solo app Android). v42.9: Despertadores y No molestar arriba en «Alarma y música», en azul. v42.8: No molestar suma: cada botón añade tiempo y abajo sale el total (hasta 24 h). v42.7: «No molestar» con tiempo como cartel propio en Alarmas (solo app Android 5.7); el botón dice Luna o Avión; luna o avión en el Inicio mientras esté puesto // v42.5: la campanita, arriba a la izquierda (no tapa el nombre) // v42.4: campanita con la hora en las baldosas «Dormir siesta» y «Alarma y música» cuando hay algo activado // v42.3: debajo de la alarma, en un renglón cada uno: «Pospuesta: suena en 5 min» y «Sonará en 23 h 53 min»; puntitos más arriba
+const VERSION = 'v42.26'; // v42.26: Sensibilidad (Baja, Normal, Alta y la barra) debajo del botón Fin monitoreo sueño. v42.25: en el monitoreo, el panel de No molestar se desplaza y no corta el texto de abajo. v42.24: versión web y app abajo de Inicio. v42.23: la Luna ya no silencia la música de fondo (app 5.10). v42.22: «Quitarlo ya» de la luna (app 5.9); botón «Activar» con su icono; tiempo corto en una línea. v42.21: cartel activo: icono de línea + «hasta las …» en una línea y «Quitarlo ya» debajo. v42.20: al abrir la app ya no se enciende sola una alarma apagada. v42.19: textos de Luna y Avión más cortos; iconos de línea en la cabecera de No molestar. v42.18: quitar el avión abre su pantalla y el cartel sigue «activo» hasta que se quita; «durante 1 hora» en otro renglón. v42.17: ventana del tiempo con total amarillo y centrado; luna y avión de línea en Inicio. v42.16: Luna = silencio total (app 5.8): solo suena tu despertador. v42.15: No molestar: tiempo con borde y lápiz, junto al modo; avión dice «Actívalo en la siguiente pantalla». v42.14: No molestar aclara qué pasa con las alarmas. v42.13: vuelven Música, Audios y Audio personalizado (se habían borrado sin querer). v42.12: No molestar explica Luna y Avión. v42.11: Despertadores y No molestar contraídos; tiempo y cambio en una ventana aparte. v42.10: en la web se ocultan No molestar y modo avión (solo app Android). v42.9: Despertadores y No molestar arriba en «Alarma y música», en azul. v42.8: No molestar suma: cada botón añade tiempo y abajo sale el total (hasta 24 h). v42.7: «No molestar» con tiempo como cartel propio en Alarmas (solo app Android 5.7); el botón dice Luna o Avión; luna o avión en el Inicio mientras esté puesto // v42.5: la campanita, arriba a la izquierda (no tapa el nombre) // v42.4: campanita con la hora en las baldosas «Dormir siesta» y «Alarma y música» cuando hay algo activado // v42.3: debajo de la alarma, en un renglón cada uno: «Pospuesta: suena en 5 min» y «Sonará en 23 h 53 min»; puntitos más arriba
 // v42.2: alarma pospuesta: «Pospuesta: sonará a las 9:00» en vez de la hora de mañana; APK 5.6
 // v42.1: al apagar una alarma que se había pospuesto, el monitoreo también se termina (y se cierra el micrófono)
 // v42.0: la alarma pospuesta vuelve a sonar de flojito a fuerte en 30 segundos (antes, de golpe)
@@ -3731,7 +3732,7 @@ $('prepNo').onclick = () => { stopCunaPrev(); $('prep').hidden = true; AND?.rest
 
 // ---------- App Android: «No molestar» y wifi de verdad ----------
 let dndPedido = false; // tocó «Activar» y fue a dar el permiso
-const MODO_DND = '<b>🌙 Modo No molestar</b><div class="modoL">Silencio total: elimina notificaciones, llamadas y las alarmas de otras apps. Tu despertador de Amable Sleep sí suena (se quita el No molestar justo al sonar).</div>';
+const MODO_DND = '<b>🌙 Modo No molestar</b><div class="modoL">Silencio total: elimina notificaciones, llamadas y las alarmas de otras apps. Tu despertador de Amable Sleep sí suena.</div>';
 const MODO_AIR = '<b>✈️ Modo avión</b><div class="modoL">Elimina llamadas, wifi y datos móviles (no las alarmas). Sin internet, casi tampoco llegan notificaciones.</div>';
 function renderPrep() {
   const acceso = AND.hasDndAccess(), activo = AND.dndActivo(), mio = AND.dndMio();
@@ -7563,6 +7564,8 @@ ponTema();
 // 🆕 Novedades (Ajustes): lo último arriba. Con cada versión nueva, añadir aquí una línea sencilla para la gente.
 // Agrupadas: como mucho una entrada cada 3 días y 6 puntos (el sexto, «Otras mejoras funcionales»); la entrada lleva el número de la última versión del grupo
 const NOVEDADES = [
+  ['v42.26', '28 nov 2026', ['🎚️ En el monitoreo, la Sensibilidad (Baja, Normal, Alta y la barra) va debajo del botón «Fin monitoreo sueño»']],
+  ['v42.25', '28 nov 2026', ['🌙 En el monitoreo, el panel de No molestar y avión se puede deslizar y ya no corta el texto de abajo']],
   ['v42.24', '28 nov 2026', ['📱 En Inicio, abajo de todo, sale la versión web y la de la app']],
   ['v42.23', '28 nov 2026', ['🌙 La Luna ya deja sonar la música de fondo (app 5.10); siguen sin sonar las llamadas, los avisos y las alarmas de otras apps']],
   ['v42.22', '28 nov 2026', ['🌙 No molestar: «Quitarlo ya» también funciona con la luna (app 5.9); el botón dice «Activar» con su icono; el tiempo cabe en una línea']],
