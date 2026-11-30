@@ -713,6 +713,7 @@ details.hist[open] summary{margin-bottom:10px}
 .nmTot2{margin:0 0 22px;color:#FCD34D;font-weight:700;font-size:24px;text-align:center}
 .nmGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
 .nmGrid .nmChip{padding:14px 8px;font-size:16px}
+.verInicio{text-align:center;font-size:13px;opacity:.6;margin:14px 0 6px}
 .nmTot{font-size:18px;font-weight:700;margin:6px 0 10px;color:#C4B5FD}
 .tbell svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tbell small{display:block!important;font-size:12px;font-weight:600;opacity:.9;margin:0}
@@ -1200,6 +1201,7 @@ body.pl-on .wrap{padding-bottom:calc(var(--plh, 190px) + 12px)}
     <a class="pi-seal" href="https://practicaintegral.club" target="_blank" rel="noopener">by Práctica Integral</a>
     <a class="gp-seal" href="https://practicaintegral.club/grow-panel/" target="_blank" rel="noopener"><svg viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="107.5" r="69.1" fill="#f59e0b"/><circle cx="397.2" cy="210.1" r="69.1" fill="#0f766e"/><circle cx="343.3" cy="376.1" r="69.1" fill="#8b5cf6"/><circle cx="168.7" cy="376.1" r="69.1" fill="#3b82f6"/><circle cx="114.8" cy="210.1" r="69.1" fill="#ef4444"/><circle cx="256" cy="256" r="79.4" fill="#6b7280"/></svg>with Grow Panel</a>
   </div>
+  <p class="verInicio" id="verInicio"></p>
 </section>
 
 <!-- SABER SI RONCO -->
@@ -1885,7 +1887,7 @@ if (TRAD) {
     if (op) { cierra(); if (window.__nocheEnCurso?.()) return; try { localStorage.setItem('ronquino-idioma', op.dataset.l); } catch {} location.reload(); return; }
     if (e.target.closest('.idActual')) { const ab = !s.classList.contains('abierto'); cierra(); if (ab) { s.classList.add('abierto'); s.querySelector('.idLista').hidden = false; s.querySelector('.idActual').setAttribute('aria-expanded', 'true'); } }
   }); }
-const VERSION = 'v42.23'; // v42.23: la Luna ya no silencia la música de fondo (app 5.10). v42.22: «Quitarlo ya» de la luna (app 5.9); botón «Activar» con su icono; tiempo corto en una línea. v42.21: cartel activo: icono de línea + «hasta las …» en una línea y «Quitarlo ya» debajo. v42.20: al abrir la app ya no se enciende sola una alarma apagada. v42.19: textos de Luna y Avión más cortos; iconos de línea en la cabecera de No molestar. v42.18: quitar el avión abre su pantalla y el cartel sigue «activo» hasta que se quita; «durante 1 hora» en otro renglón. v42.17: ventana del tiempo con total amarillo y centrado; luna y avión de línea en Inicio. v42.16: Luna = silencio total (app 5.8): solo suena tu despertador. v42.15: No molestar: tiempo con borde y lápiz, junto al modo; avión dice «Actívalo en la siguiente pantalla». v42.14: No molestar aclara qué pasa con las alarmas. v42.13: vuelven Música, Audios y Audio personalizado (se habían borrado sin querer). v42.12: No molestar explica Luna y Avión. v42.11: Despertadores y No molestar contraídos; tiempo y cambio en una ventana aparte. v42.10: en la web se ocultan No molestar y modo avión (solo app Android). v42.9: Despertadores y No molestar arriba en «Alarma y música», en azul. v42.8: No molestar suma: cada botón añade tiempo y abajo sale el total (hasta 24 h). v42.7: «No molestar» con tiempo como cartel propio en Alarmas (solo app Android 5.7); el botón dice Luna o Avión; luna o avión en el Inicio mientras esté puesto // v42.5: la campanita, arriba a la izquierda (no tapa el nombre) // v42.4: campanita con la hora en las baldosas «Dormir siesta» y «Alarma y música» cuando hay algo activado // v42.3: debajo de la alarma, en un renglón cada uno: «Pospuesta: suena en 5 min» y «Sonará en 23 h 53 min»; puntitos más arriba
+const VERSION = 'v42.24'; // v42.24: versión web y app abajo de Inicio. v42.23: la Luna ya no silencia la música de fondo (app 5.10). v42.22: «Quitarlo ya» de la luna (app 5.9); botón «Activar» con su icono; tiempo corto en una línea. v42.21: cartel activo: icono de línea + «hasta las …» en una línea y «Quitarlo ya» debajo. v42.20: al abrir la app ya no se enciende sola una alarma apagada. v42.19: textos de Luna y Avión más cortos; iconos de línea en la cabecera de No molestar. v42.18: quitar el avión abre su pantalla y el cartel sigue «activo» hasta que se quita; «durante 1 hora» en otro renglón. v42.17: ventana del tiempo con total amarillo y centrado; luna y avión de línea en Inicio. v42.16: Luna = silencio total (app 5.8): solo suena tu despertador. v42.15: No molestar: tiempo con borde y lápiz, junto al modo; avión dice «Actívalo en la siguiente pantalla». v42.14: No molestar aclara qué pasa con las alarmas. v42.13: vuelven Música, Audios y Audio personalizado (se habían borrado sin querer). v42.12: No molestar explica Luna y Avión. v42.11: Despertadores y No molestar contraídos; tiempo y cambio en una ventana aparte. v42.10: en la web se ocultan No molestar y modo avión (solo app Android). v42.9: Despertadores y No molestar arriba en «Alarma y música», en azul. v42.8: No molestar suma: cada botón añade tiempo y abajo sale el total (hasta 24 h). v42.7: «No molestar» con tiempo como cartel propio en Alarmas (solo app Android 5.7); el botón dice Luna o Avión; luna o avión en el Inicio mientras esté puesto // v42.5: la campanita, arriba a la izquierda (no tapa el nombre) // v42.4: campanita con la hora en las baldosas «Dormir siesta» y «Alarma y música» cuando hay algo activado // v42.3: debajo de la alarma, en un renglón cada uno: «Pospuesta: suena en 5 min» y «Sonará en 23 h 53 min»; puntitos más arriba
 // v42.2: alarma pospuesta: «Pospuesta: sonará a las 9:00» en vez de la hora de mañana; APK 5.6
 // v42.1: al apagar una alarma que se había pospuesto, el monitoreo también se termina (y se cierra el micrófono)
 // v42.0: la alarma pospuesta vuelve a sonar de flojito a fuerte en 30 segundos (antes, de golpe)
@@ -7561,6 +7563,7 @@ ponTema();
 // 🆕 Novedades (Ajustes): lo último arriba. Con cada versión nueva, añadir aquí una línea sencilla para la gente.
 // Agrupadas: como mucho una entrada cada 3 días y 6 puntos (el sexto, «Otras mejoras funcionales»); la entrada lleva el número de la última versión del grupo
 const NOVEDADES = [
+  ['v42.24', '28 nov 2026', ['📱 En Inicio, abajo de todo, sale la versión web y la de la app']],
   ['v42.23', '28 nov 2026', ['🌙 La Luna ya deja sonar la música de fondo (app 5.10); siguen sin sonar las llamadas, los avisos y las alarmas de otras apps']],
   ['v42.22', '28 nov 2026', ['🌙 No molestar: «Quitarlo ya» también funciona con la luna (app 5.9); el botón dice «Activar» con su icono; el tiempo cabe en una línea']],
   ['v42.21', '28 nov 2026', ['🌙 No molestar: cuando está activo, el cartel muestra el icono, «hasta las» y la hora en una línea, y «Quitarlo ya» debajo']],
@@ -7602,14 +7605,15 @@ if (!window.isSecureContext || !navigator.mediaDevices) {
 }
 // En el navegador de un Android: ofrecer la app. El APK está en esta misma web (desde GitHub la descarga se quedaba trabada).
 // Con cada APK nueva: copiar SleepAmable.apk a la web y subir APK_ULTIMA.
-const APK_ULTIMA = '5.10';
+const APK_ULTIMA = '5.11';
 // Versión de prueba: solo la ve el móvil de Gustavo, el único con la 4.9 o más (el resto sigue en APK_ULTIMA). Se baja de SleepAmable-prueba.apk
 const APK_PRUEBA = '5.1';
 const apkPrueba = !!AND && parseFloat(AND.version()) >= 4.9 && parseFloat(AND.version()) < parseFloat(APK_PRUEBA);
 // Arriba en Inicio y en Ajustes: las dos versiones («web v3.9 · app 2.2»); en la app Android, la que tienes instalada
 { let app = APK_ULTIMA; try { if (AND) app = AND.version(); } catch {}
   $('ver').innerHTML = `<span>${VERSION}</span><span>${app}</span>`; $('ver2').textContent = `web ${VERSION} · app ${app}`;
-  if ($('spVer')) $('spVer').textContent = AND ? `web ${VERSION} · app ${app}` : VERSION; }
+  if ($('spVer')) $('spVer').textContent = AND ? `web ${VERSION} · app ${app}` : VERSION;
+  if ($('verInicio')) $('verInicio').textContent = `web ${VERSION} · app ${app}`; } // v42.24: abajo de Inicio
 // v36.6: los sellos de Inicio en un renglón: si no caben, «with Grow Panel» pasa a «Grow Panel»
 { const s = document.querySelector('#menu .sellos');
   const mira = () => { const g = s?.querySelector('.gp-seal'); if (!g || !s.clientWidth) return;
