@@ -726,6 +726,14 @@ details.hist[open] summary{margin-bottom:10px}
 .icoalt{display:inline-flex;width:20px;height:20px;vertical-align:-4px;margin-right:6px;color:#C4B5FD}
 .icoalt svg{width:20px;height:20px}
 .choice.g{background:linear-gradient(135deg,#0E7490,#155E75);box-shadow:0 8px 24px #0e749044}
+.choice.h{background:linear-gradient(135deg,#D97706,#B45309);box-shadow:0 8px 24px #d9770644}
+.solT{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:6px 0 4px}
+.solT div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 4px}
+.solT small{display:block;font-size:12px;color:var(--dim)}
+.solT b{font-size:22px;color:#FBBF24}
+.solQ{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.solQ .btn.on{border-color:#FBBF24;background:#fbbf2422}
+.solMsg{font-size:16px;line-height:1.5;margin-top:12px}
 .ficha p{font-size:15px;line-height:1.5;color:var(--text);margin:10px 0 0}
 .fprueba{margin-top:12px;padding:10px 12px;border-radius:12px;background:#14532D55;border:1px solid #166534;font-size:15px}
 .ffuente{margin-top:10px;font-size:12.5px;color:var(--muted)}
@@ -1194,6 +1202,7 @@ body.pl-on .wrap{padding-bottom:calc(var(--plh, 190px) + 12px)}
   <button class="choice b" id="goMask"><span class="ic">🎧</span><span><b class="tt">Dormir con quien ronca</b><small>Sonidos que tapan los ronquidos</small></span></button>
   <button class="choice f" data-go="siesta" id="tSie"><span class="tbell" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><small></small></span><span class="ic">😴</span><span><b class="tt">Dormir siesta</b><small>Alarma y música de fondo, sin monitorear</small></span></button>
   <button class="choice sm c" data-go="alarma" id="tAla"><span class="tbell" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><small></small></span><span class="ic">⏰</span><span><b class="tt">Alarma y música <span class="para">para </span>dormir</b><small>Audios y música para dormirte, siesta y alarmas</small></span></button>
+  <button class="choice sm h" data-go="sol"><span class="ic">☀️</span><span><b class="tt">Sol matutino</b><small>Alba, salida y puesta del sol; la luz de la mañana</small></span></button>
   <button class="choice sm g" data-go="aprende"><span class="ic">📚</span><span><b class="tt">Aprende sobre el sueño</b><small>Fichas cortas: ronquido, apnea, siesta, luz…</small></span></button>
   <button class="choice sm d" data-go="stats"><span class="ic">📊</span><span><b class="tt">Estadísticas</b><small>Tus noches y la media de tu país</small></span></button>
   <button class="choice sm e" data-go="ajustes"><span class="ic">⚙️</span><span><b class="tt">Ajustes</b><small>Tu cuenta, detector y novedades</small></span></button>
@@ -1467,6 +1476,26 @@ body.pl-on .wrap{padding-bottom:calc(var(--plh, 190px) + 12px)}
 </section>
 
 <!-- APRENDE SOBRE EL SUEÑO -->
+<section id="sol" hidden>
+  <button class="back" data-go="menu">← Inicio</button>
+  <h1 style="font-size:21px;margin:0 0 6px">☀️ Sol matutino</h1>
+  <p class="note" style="margin:0 0 12px">La luz de la mañana pone en hora tu reloj interno y te ayuda a dormir mejor esa noche.</p>
+  <div class="card">
+    <div id="solPide">
+      <p style="margin:0 0 4px">Para saber a qué hora sale el sol donde estás, la app necesita tu ubicación aproximada. Se queda en tu teléfono.</p>
+      <button class="btn wide" id="solBtn">📍 Permitir ubicación</button>
+      <p class="note" id="solErr" hidden></p>
+    </div>
+    <div id="solRes" hidden>
+      <div class="solT"><div><small>🌅 Alba</small><b id="solAlba">--:--</b></div><div><small>☀️ Sale</small><b id="solSale">--:--</b></div><div><small>🌇 Se pone</small><b id="solPone">--:--</b></div></div>
+      <p class="note" id="solLug" style="text-align:center"></p>
+      <div style="font-weight:600;margin-top:12px">¿Cómo está el día?</div>
+      <div class="solQ"><button class="btn" data-sc="0">☀️ Despejado</button><button class="btn" data-sc="1">☁️ Nublado</button></div>
+      <p class="solMsg" id="solMsg"></p>
+      <button class="btn wide" id="solOtra" style="font-size:13px">Actualizar mi ubicación</button>
+    </div>
+  </div>
+</section>
 <section id="aprende" hidden>
   <button class="back" data-go="menu">← Inicio</button>
   <h1 style="font-size:21px;margin:0 0 12px">📚 Aprende sobre el sueño</h1>
@@ -1888,7 +1917,7 @@ if (TRAD) {
     if (op) { cierra(); if (window.__nocheEnCurso?.()) return; try { localStorage.setItem('ronquino-idioma', op.dataset.l); } catch {} location.reload(); return; }
     if (e.target.closest('.idActual')) { const ab = !s.classList.contains('abierto'); cierra(); if (ab) { s.classList.add('abierto'); s.querySelector('.idLista').hidden = false; s.querySelector('.idActual').setAttribute('aria-expanded', 'true'); } }
   }); }
-const VERSION = 'v42.26'; // v42.26: Sensibilidad (Baja, Normal, Alta y la barra) debajo del botón Fin monitoreo sueño. v42.25: en el monitoreo, el panel de No molestar se desplaza y no corta el texto de abajo. v42.24: versión web y app abajo de Inicio. v42.23: la Luna ya no silencia la música de fondo (app 5.10). v42.22: «Quitarlo ya» de la luna (app 5.9); botón «Activar» con su icono; tiempo corto en una línea. v42.21: cartel activo: icono de línea + «hasta las …» en una línea y «Quitarlo ya» debajo. v42.20: al abrir la app ya no se enciende sola una alarma apagada. v42.19: textos de Luna y Avión más cortos; iconos de línea en la cabecera de No molestar. v42.18: quitar el avión abre su pantalla y el cartel sigue «activo» hasta que se quita; «durante 1 hora» en otro renglón. v42.17: ventana del tiempo con total amarillo y centrado; luna y avión de línea en Inicio. v42.16: Luna = silencio total (app 5.8): solo suena tu despertador. v42.15: No molestar: tiempo con borde y lápiz, junto al modo; avión dice «Actívalo en la siguiente pantalla». v42.14: No molestar aclara qué pasa con las alarmas. v42.13: vuelven Música, Audios y Audio personalizado (se habían borrado sin querer). v42.12: No molestar explica Luna y Avión. v42.11: Despertadores y No molestar contraídos; tiempo y cambio en una ventana aparte. v42.10: en la web se ocultan No molestar y modo avión (solo app Android). v42.9: Despertadores y No molestar arriba en «Alarma y música», en azul. v42.8: No molestar suma: cada botón añade tiempo y abajo sale el total (hasta 24 h). v42.7: «No molestar» con tiempo como cartel propio en Alarmas (solo app Android 5.7); el botón dice Luna o Avión; luna o avión en el Inicio mientras esté puesto // v42.5: la campanita, arriba a la izquierda (no tapa el nombre) // v42.4: campanita con la hora en las baldosas «Dormir siesta» y «Alarma y música» cuando hay algo activado // v42.3: debajo de la alarma, en un renglón cada uno: «Pospuesta: suena en 5 min» y «Sonará en 23 h 53 min»; puntitos más arriba
+const VERSION = 'v42.27'; // v42.27: pestaña «Sol matutino» (alba, salida y puesta del sol según tu ubicación). v42.26: v42.26: Sensibilidad (Baja, Normal, Alta y la barra) debajo del botón Fin monitoreo sueño. v42.25: en el monitoreo, el panel de No molestar se desplaza y no corta el texto de abajo. v42.24: versión web y app abajo de Inicio. v42.23: la Luna ya no silencia la música de fondo (app 5.10). v42.22: «Quitarlo ya» de la luna (app 5.9); botón «Activar» con su icono; tiempo corto en una línea. v42.21: cartel activo: icono de línea + «hasta las …» en una línea y «Quitarlo ya» debajo. v42.20: al abrir la app ya no se enciende sola una alarma apagada. v42.19: textos de Luna y Avión más cortos; iconos de línea en la cabecera de No molestar. v42.18: quitar el avión abre su pantalla y el cartel sigue «activo» hasta que se quita; «durante 1 hora» en otro renglón. v42.17: ventana del tiempo con total amarillo y centrado; luna y avión de línea en Inicio. v42.16: Luna = silencio total (app 5.8): solo suena tu despertador. v42.15: No molestar: tiempo con borde y lápiz, junto al modo; avión dice «Actívalo en la siguiente pantalla». v42.14: No molestar aclara qué pasa con las alarmas. v42.13: vuelven Música, Audios y Audio personalizado (se habían borrado sin querer). v42.12: No molestar explica Luna y Avión. v42.11: Despertadores y No molestar contraídos; tiempo y cambio en una ventana aparte. v42.10: en la web se ocultan No molestar y modo avión (solo app Android). v42.9: Despertadores y No molestar arriba en «Alarma y música», en azul. v42.8: No molestar suma: cada botón añade tiempo y abajo sale el total (hasta 24 h). v42.7: «No molestar» con tiempo como cartel propio en Alarmas (solo app Android 5.7); el botón dice Luna o Avión; luna o avión en el Inicio mientras esté puesto // v42.5: la campanita, arriba a la izquierda (no tapa el nombre) // v42.4: campanita con la hora en las baldosas «Dormir siesta» y «Alarma y música» cuando hay algo activado // v42.3: debajo de la alarma, en un renglón cada uno: «Pospuesta: suena en 5 min» y «Sonará en 23 h 53 min»; puntitos más arriba
 // v42.2: alarma pospuesta: «Pospuesta: sonará a las 9:00» en vez de la hora de mañana; APK 5.6
 // v42.1: al apagar una alarma que se había pospuesto, el monitoreo también se termina (y se cierra el micrófono)
 // v42.0: la alarma pospuesta vuelve a sonar de flojito a fuerte en 30 segundos (antes, de golpe)
@@ -7263,8 +7292,9 @@ function estadoRed() {
 for (const id of ['home', 'mask']) new MutationObserver(estadoRed).observe(document.getElementById(id), {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class']});
 function show(id, plegar = true) {
   if (id === 'siesta') pintaSiesta();
+  if (id === 'sol') pintaSol();
   requestAnimationFrame(encajaLeyenda); // títulos que van en un renglón
-  for (const x of ['menu', 'home', 'siesta', 'mask', 'night', 'stats', 'alarma', 'ajustes', 'utiles', 'luna', 'aprende']) $(x).hidden = x !== id;
+  for (const x of ['menu', 'home', 'siesta', 'mask', 'night', 'stats', 'alarma', 'ajustes', 'utiles', 'luna', 'aprende', 'sol']) $(x).hidden = x !== id;
   if (plegar && id !== 'night') { // cada pantalla se abre con todo plegado: la «i» y los desplegables
     const sec = $(id);
     sec.querySelectorAll('.hbox').forEach(b => b.hidden = true);
@@ -7563,7 +7593,86 @@ ponTema();
 
 // 🆕 Novedades (Ajustes): lo último arriba. Con cada versión nueva, añadir aquí una línea sencilla para la gente.
 // Agrupadas: como mucho una entrada cada 3 días y 6 puntos (el sexto, «Otras mejoras funcionales»); la entrada lleva el número de la última versión del grupo
+// ☀️ Sol matutino: alba, salida y puesta según la ubicación (cálculo sin conexión)
+function solHoras(lat, lon, fecha) {
+  const rad = Math.PI / 180, deg = 180 / Math.PI;
+  const y = fecha.getFullYear(), mes = fecha.getMonth(), d = fecha.getDate();
+  const n = Math.round((Date.UTC(y, mes, d) - Date.UTC(y, 0, 0)) / 864e5);
+  const lngH = lon / 15;
+  const calc = (sube, zenit) => {
+    const t = n + ((sube ? 6 : 18) - lngH) / 24;
+    const M = 0.9856 * t - 3.289;
+    let L = M + 1.916 * Math.sin(M * rad) + 0.020 * Math.sin(2 * M * rad) + 282.634;
+    L = (L % 360 + 360) % 360;
+    let RA = Math.atan(0.91764 * Math.tan(L * rad)) * deg;
+    RA = (RA % 360 + 360) % 360;
+    RA += Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90;
+    RA /= 15;
+    const sinD = 0.39782 * Math.sin(L * rad), cosD = Math.cos(Math.asin(sinD));
+    const cosH = (Math.cos(zenit * rad) - sinD * Math.sin(lat * rad)) / (cosD * Math.cos(lat * rad));
+    if (cosH > 1 || cosH < -1) return null; // sin salida o sin puesta ese día
+    let H = Math.acos(cosH) * deg;
+    if (sube) H = 360 - H;
+    H /= 15;
+    const T = H + RA - 0.06571 * t - 6.622;
+    let UT = (T - lngH) % 24; if (UT < 0) UT += 24;
+    return new Date(Date.UTC(y, mes, d) + UT * 3600e3);
+  };
+  return { alba: calc(true, 96), sale: calc(true, 90.833), pone: calc(false, 90.833) };
+}
+const solHM = f => f ? f.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : '--:--';
+let solNub = null;
+function solMensaje(h) {
+  const ahora = new Date(), sale = h.sale;
+  const nub = solNub === 1;
+  const dur = nub ? '15 a 20 minutos' : '10 minutos';
+  const como = nub ? 'Aunque esté nublado, fuera hay mucha más luz que dentro de casa. ' : 'Sin gafas de sol y sin mirar al sol directamente. ';
+  if (!sale) return 'Hoy el sol no sale o no se pone en tu lugar. Busca la luz natural más fuerte que tengas.';
+  const min = Math.round((sale - ahora) / 60000);
+  if (min > 0) return `☀️ El sol sale en ${nmCorto(min)}. Cuando salga, sal fuera ${dur}. ${como}`;
+  if (ahora - sale < 4 * 3600e3) return `🌤️ Es buen momento: sal fuera ${dur} ahora. ${como}Mejor si caminas.`;
+  if (h.pone && ahora < h.pone) return `La mejor luz de hoy ya pasó, pero sal fuera un rato: algo de luz natural siempre ayuda. Mañana, ${dur} al salir el sol (${solHM(sale)}).`;
+  return `Ya es de noche. Mañana, al salir el sol (${solHM(sale)}), sal fuera ${dur}. ${como}`;
+}
+function solMuestra(lat, lon) {
+  const h = solHoras(lat, lon, new Date());
+  $('solAlba').textContent = solHM(h.alba); $('solSale').textContent = solHM(h.sale); $('solPone').textContent = solHM(h.pone);
+  $('solLug').textContent = `Hoy, hora de tu teléfono · ${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? 'E' : 'O'}`;
+  document.querySelectorAll('.solQ .btn').forEach(b => b.classList.toggle('on', String(solNub) === b.dataset.sc));
+  $('solMsg').textContent = solNub === null ? 'Dime cómo está el día y te digo cuánto rato salir.' : solMensaje(h);
+  $('solPide').hidden = true; $('solRes').hidden = false;
+}
+function pintaSol() {
+  let pos = null;
+  try { pos = JSON.parse(localStorage.getItem('ronquino-solpos') || 'null'); } catch {}
+  solNub = null;
+  $('solErr').hidden = true;
+  if (pos && isFinite(pos.lat) && isFinite(pos.lon)) solMuestra(pos.lat, pos.lon);
+  else { $('solPide').hidden = false; $('solRes').hidden = true; }
+}
+function solPedir() {
+  $('solErr').hidden = true;
+  if (!navigator.geolocation) { $('solErr').textContent = 'Este dispositivo no permite saber la ubicación.'; $('solErr').hidden = false; return; }
+  $('solBtn').textContent = '📍 Buscando…';
+  navigator.geolocation.getCurrentPosition(p => {
+    const pos = { lat: Math.round(p.coords.latitude * 100) / 100, lon: Math.round(p.coords.longitude * 100) / 100 };
+    try { localStorage.setItem('ronquino-solpos', JSON.stringify(pos)); } catch {}
+    $('solBtn').textContent = '📍 Permitir ubicación';
+    solMuestra(pos.lat, pos.lon);
+  }, e => {
+    $('solBtn').textContent = '📍 Permitir ubicación';
+    $('solErr').textContent = e && e.code === 1 ? 'Sin la ubicación no puedo calcular el sol. Puedes permitirla en los ajustes del teléfono y volver a probar.' : 'No he podido saber dónde estás. Prueba otra vez, mejor con el GPS y la conexión activos.';
+    $('solErr').hidden = false;
+  }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 3600e3 });
+}
+$('solBtn').onclick = solPedir;
+$('solOtra').onclick = solPedir;
+document.querySelectorAll('.solQ .btn').forEach(b => b.onclick = () => {
+  solNub = +b.dataset.sc;
+  try { const q = JSON.parse(localStorage.getItem('ronquino-solpos')); solMuestra(q.lat, q.lon); } catch {}
+});
 const NOVEDADES = [
+  ['v42.27', '6 dic 2026', ['☀️ Nueva pestaña «Sol matutino» en Inicio: pide tu ubicación y dice a qué hora es el alba, sale y se pone el sol, te pregunta si está nublado y te invita a tomar la luz de la mañana (en la app, desde la 5.12)']],
   ['v42.26', '28 nov 2026', ['🎚️ En el monitoreo, la Sensibilidad (Baja, Normal, Alta y la barra) va debajo del botón «Fin monitoreo sueño»']],
   ['v42.25', '28 nov 2026', ['🌙 En el monitoreo, el panel de No molestar y avión se puede deslizar y ya no corta el texto de abajo']],
   ['v42.24', '28 nov 2026', ['📱 En Inicio, abajo de todo, sale la versión web y la de la app']],
