@@ -76,6 +76,8 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#6D5BD0}
 .sieRun .sieGuiaTx{font-size:15px;line-height:1.45;color:#E0E7FF;margin-top:8px}
 .sieRun .sieCan{display:block;width:100%;margin-top:16px;padding:15px;border:1px solid #F4A6A6;border-radius:14px;background:#C25B5B;color:#fff;font:inherit;font-size:18px;font-weight:700}
 .volverDesc{background:none;border:0;color:var(--muted);padding:4px 0;margin:0 0 10px;font:inherit;font-size:15px}
+.bigDesc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:26px 18px;min-height:96px}
+.bigDesc small{font-size:14px;font-weight:500;opacity:.85;line-height:1.2}
 .sieBtns2{display:flex;gap:10px;margin-top:16px}
 .sieBtns2 .sieCan,.sieBtns2 .siePau{flex:1;width:auto;margin-top:0}
 .sieRun .siePau{padding:15px;border:1px solid #C7D2FE;border-radius:14px;background:#4338CA;color:#fff;font:inherit;font-size:18px;font-weight:700}
@@ -1544,21 +1546,8 @@ body.pl-on .wrap{padding-bottom:calc(var(--plh, 190px) + 12px)}
 <section id="siesta" hidden>
   <button class="back" data-go="menu">← Inicio</button>
   <div id="descElige">
-    <button class="big" id="descSiesta" style="margin-top:4px">😴 Dormir siesta</button>
-    <button class="big alt" id="descNsdr" style="margin-top:8px">🛋️ Descanso sin dormir</button>
-    <p class="note" style="text-align:center;margin:8px 0 0">Túmbate en una cama</p>
-    <details class="instr card" id="nsdrDet" style="margin-top:10px"><summary><span>📖 Aprender</span><small>Qué es el descanso profundo sin dormir</small></summary>
-      <div style="font-size:15px;line-height:1.55;color:var(--muted);margin-top:10px">
-        <p style="margin:0 0 8px"><b style="color:var(--text)">NSDR</b> (descanso profundo sin dormir) es una práctica de 12–15 minutos, basada en el Yoga Nidra, que ayuda a bajar el estrés y recuperar la atención sin dormirte. Se hace tumbado y con los ojos cerrados, en 5 pasos:</p>
-        <ol style="margin:0;padding-left:18px">
-          <li style="margin-bottom:4px"><b style="color:var(--text)">Postura y respiración</b> (1–2 min): tumbado, 3 o 4 respiraciones profundas con exhalación lenta.</li>
-          <li style="margin-bottom:4px"><b style="color:var(--text)">Escaneo corporal</b> (4–5 min): pies, piernas, pelvis, abdomen, pecho, brazos, manos, cuello, mandíbula y rostro, sintiendo su peso.</li>
-          <li style="margin-bottom:4px"><b style="color:var(--text)">Respiración pasiva</b> (2–3 min): deja que respire sola y observa el abdomen.</li>
-          <li style="margin-bottom:4px"><b style="color:var(--text)">Visualización</b> (2–3 min): imagina un lugar tranquilo o una sensación de ligereza.</li>
-          <li><b style="color:var(--text)">Vuelta</b> (1–2 min): mueve dedos y pies, respira hondo y abre los ojos despacio.</li>
-        </ol>
-      </div>
-    </details>
+    <button class="big bigDesc" id="descSiesta" style="margin-top:4px">😴 Dormir siesta</button>
+    <button class="big alt bigDesc" id="descNsdr" style="margin-top:10px"><span>🛋️ Descanso sin dormir</span><small>tumbado</small></button>
   </div>
   <div id="descSiestaPanel" hidden>
     <button class="volverDesc" id="descVolver" type="button">‹ Descanso</button>
@@ -1584,6 +1573,18 @@ body.pl-on .wrap{padding-bottom:calc(var(--plh, 190px) + 12px)}
       <button class="sieCan" id="sieCan" type="button">✕ Cancelar</button>
     </div>
   </div>
+  <details class="instr card" id="nsdrDet" hidden style="margin-top:10px"><summary><span>📖 Aprender<small style="display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px">Qué es el descanso profundo sin dormir</small></span></summary>
+    <div style="font-size:15px;line-height:1.55;color:var(--muted);margin-top:10px">
+      <p style="margin:0 0 8px"><b style="color:var(--text)">NSDR</b> (descanso profundo sin dormir) es una práctica de 12–15 minutos, basada en el Yoga Nidra, que ayuda a bajar el estrés y recuperar la atención sin dormirte. Se hace tumbado y con los ojos cerrados, en 5 pasos:</p>
+      <ol style="margin:0;padding-left:18px">
+        <li style="margin-bottom:4px"><b style="color:var(--text)">Postura y respiración</b> (1–2 min): tumbado, 3 o 4 respiraciones profundas con exhalación lenta.</li>
+        <li style="margin-bottom:4px"><b style="color:var(--text)">Escaneo corporal</b> (4–5 min): pies, piernas, pelvis, abdomen, pecho, brazos, manos, cuello, mandíbula y rostro, sintiendo su peso.</li>
+        <li style="margin-bottom:4px"><b style="color:var(--text)">Respiración pasiva</b> (2–3 min): deja que respire sola y observa el abdomen.</li>
+        <li style="margin-bottom:4px"><b style="color:var(--text)">Visualización</b> (2–3 min): imagina un lugar tranquilo o una sensación de ligereza.</li>
+        <li><b style="color:var(--text)">Vuelta</b> (1–2 min): mueve dedos y pies, respira hondo y abre los ojos despacio.</li>
+      </ol>
+    </div>
+  </details>
   <audio id="nsdrAu" src="audios/descanso-guiado.mp3" preload="none"></audio>
 </section>
 
@@ -1977,7 +1978,7 @@ if (TRAD) {
     if (op) { cierra(); if (window.__nocheEnCurso?.()) return; try { localStorage.setItem('ronquino-idioma', op.dataset.l); } catch {} location.reload(); return; }
     if (e.target.closest('.idActual')) { const ab = !s.classList.contains('abierto'); cierra(); if (ab) { s.classList.add('abierto'); s.querySelector('.idLista').hidden = false; s.querySelector('.idActual').setAttribute('aria-expanded', 'true'); } }
   }); }
-const VERSION = 'v42.63';
+const VERSION = 'v42.64';
 let rest = null; // 🛋️ descanso sin dormir (v42.55)
 let descVista = 'elige'; // v42.61: qué se ve en Descanso (elige | siesta)
 let nsdr = null; // v42.62: meditación grabada sonando // v42.50: la alarma de Despertar solar sube de menos a más y llega al máximo en 10 segundos (app 5.14). v42.49:  v42.49: la alarma de Despertar solar tiene su pantalla: sol que se mueve, «Tiempo de sol cumplido», sin posponer, campanitas de golpe (app 5.13). v42.48:  v42.48: la prueba dura 1 minuto y suena con alarma de Android. v42.46:  v42.46: el aviso «han pasado 5 minutos» siempre aparece (se quita la casilla). v42.45:  v42.45: botón provisional «Prueba (30 segundos)» en Despertar solar (quitar después). v42.44:  v42.44: Despertar solar avisa con alarma de Android aunque el móvil esté bloqueado (en la app). v42.43:  v42.43: en Audios para dormir, primero «Ayuda para dormir» y el último «Dinero en calma». v42.42:  v42.42: icono de ojo sin rayas, amarillo como los otros y más alto. v42.41:  v42.41: el audio se llama «Ayuda para dormir». v42.40:  v42.40: «Calma» con su icono de ojo amarillo y del mismo tamaño que los otros audios. v42.39:  v42.39: el botón se llama «Calma» con icono de ojo amarillo, del mismo tamaño que los demás. v42.38:  v42.38: «Calma ocular» (5 min, con la música de «Sentirte querido») sustituye a «Sentirte querido» en Audios para dormir, con icono de ojo. v42.37:  v42.37: «Actualizar mi ubicación» fuera de la tarjeta. v42.36: Luz solar (modo Mañana/Atardecer, aviso 5 min, nuevo texto) y Calma ocular en Audios para dormir. v42.35: «Parcialmente nublado» arriba y «(15 minutos)» abajo. v42.34:  v42.34: texto inicial de Despertar solar (dosis diaria de luz matinal). v42.33:  v42.33: cuenta atrás con título, Parar y Pausar; se oculta «Actualizar mi ubicación». v42.32:  v42.32: Despertar solar con iconos de alba, sale y se pone, fecha de hoy y minutos en los botones. v42.31:  v42.31: el sol de Despertar solar con fondo transparente. v42.30:  v42.30: «Sincroniza tu reloj biológico»: elige el cielo y cuenta atrás de 10, 15 o 20 min. v42.29:  v42.29: botón «Despertar solar» con dibujo de sol.  v42.28: Sol matutino con sol de línea y texto más corto.  v42.27: pestaña «Sol matutino» (alba, salida y puesta del sol según tu ubicación). v42.26: v42.26: Sensibilidad (Baja, Normal, Alta y la barra) debajo del botón Fin monitoreo sueño. v42.25: en el monitoreo, el panel de No molestar se desplaza y no corta el texto de abajo. v42.24: versión web y app abajo de Inicio. v42.23: la Luna ya no silencia la música de fondo (app 5.10). v42.22: «Quitarlo ya» de la luna (app 5.9); botón «Activar» con su icono; tiempo corto en una línea. v42.21: cartel activo: icono de línea + «hasta las …» en una línea y «Quitarlo ya» debajo. v42.20: al abrir la app ya no se enciende sola una alarma apagada. v42.19: textos de Luna y Avión más cortos; iconos de línea en la cabecera de No molestar. v42.18: quitar el avión abre su pantalla y el cartel sigue «activo» hasta que se quita; «durante 1 hora» en otro renglón. v42.17: ventana del tiempo con total amarillo y centrado; luna y avión de línea en Inicio. v42.16: Luna = silencio total (app 5.8): solo suena tu despertador. v42.15: No molestar: tiempo con borde y lápiz, junto al modo; avión dice «Actívalo en la siguiente pantalla». v42.14: No molestar aclara qué pasa con las alarmas. v42.13: vuelven Música, Audios y Audio personalizado (se habían borrado sin querer). v42.12: No molestar explica Luna y Avión. v42.11: Despertadores y No molestar contraídos; tiempo y cambio en una ventana aparte. v42.10: en la web se ocultan No molestar y modo avión (solo app Android). v42.9: Despertadores y No molestar arriba en «Alarma y música», en azul. v42.8: No molestar suma: cada botón añade tiempo y abajo sale el total (hasta 24 h). v42.7: «No molestar» con tiempo como cartel propio en Alarmas (solo app Android 5.7); el botón dice Luna o Avión; luna o avión en el Inicio mientras esté puesto // v42.5: la campanita, arriba a la izquierda (no tapa el nombre) // v42.4: campanita con la hora en las baldosas «Dormir siesta» y «Alarma y música» cuando hay algo activado // v42.3: debajo de la alarma, en un renglón cada uno: «Pospuesta: suena en 5 min» y «Sonará en 23 h 53 min»; puntitos más arriba
@@ -6842,6 +6843,7 @@ function medStart() {
   $('sieCan').textContent = L('■ Parar', '■ Stop', '■ Parar');
   $('sieFin').textContent = L(`Termina a las ${hhmm(Date.now() + dur * 1000)}`, `Ends at ${hhmm(Date.now() + dur * 1000)}`, `Termina às ${hhmm(Date.now() + dur * 1000)}`);
   $('sieLl').textContent = L(`(quedan ${sieReloj(dur * 1000)})`, `(${sieReloj(dur * 1000)} left)`, `(faltam ${sieReloj(dur * 1000)})`);
+  $('nsdrDet').hidden = false;
   pintaDescanso();
   nsdr.t = setInterval(medTick, 500);
 }
@@ -6860,6 +6862,7 @@ function medStop(volver) {
   $('sieGuiaTx').hidden = true;
   $('siePausa').hidden = true;
   $('sieCan').textContent = L('✕ Cancelar', '✕ Cancel', '✕ Cancelar');
+  $('nsdrDet').hidden = true;
   if (volver !== false) descVista = 'elige';
   pintaDescanso();
   if (volver !== false) window.scrollTo(0, 0);
@@ -7990,6 +7993,7 @@ document.querySelectorAll('.solQ .btn[data-m]').forEach(b => b.onclick = () => s
 $('solParar').onclick = solVuelve;
 $('solPausa').onclick = solPausa;
 const NOVEDADES = [
+  ['v42.64', '7 dic 2026', ['🛋️ Descanso: «Aprender» pasa dentro de «Descanso sin dormir», los dos botones son más grandes y en vez de «Túmbate en una cama» pone «tumbado»']],
   ['v42.63', '7 dic 2026', ['🛋️ Al cancelar la siesta, Descanso vuelve a las dos opciones; el botón de atrás también vuelve a ellas']],
   ['v42.62', '7 dic 2026', ['🎧 «Descanso sin dormir»: ya suena la meditación grabada, con música de fondo neutra y los botones Pausa y Parar']],
   ['v42.61', '7 dic 2026', ['🛋️ «Dormir siesta» pasa a llamarse «Descanso»: al entrar eliges «Dormir siesta» (alarma, música y «Comenzar la siesta») o «Descanso sin dormir» (la meditación guiada, con Pausa y Parar)']],
