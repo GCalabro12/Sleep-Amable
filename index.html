@@ -1144,6 +1144,14 @@ body.pl-on .wrap{padding-bottom:calc(var(--plh, 190px) + 12px)}
 .pi-seal:hover{border-color:#4ADE80} .gp-seal:hover{border-color:#8b5cf6}
 .pi-seal:hover,.gp-seal:hover{color:#F8FAFC}
 [hidden]{display:none!important}
+/* v42.51: barra de arriba: volver (azul), icono de la app y nombre de la pantalla */
+.topbar{display:flex;align-items:center;gap:10px;margin:2px 0 14px;min-height:40px}
+.tback{flex:none;width:40px;height:40px;border:0;border-radius:11px;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 8px #0007}
+.tback:active{background:#1D4ED8}
+.tlogo{flex:none;width:40px;height:40px;border-radius:11px;display:block}
+.ttit{font-size:16px;font-weight:700;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsub{font-size:12.5px;font-weight:400;color:var(--muted);white-space:nowrap}
+.topbar .hinfo{margin-left:auto}
 </style>
 </head>
 <body>
@@ -1941,7 +1949,7 @@ if (TRAD) {
     if (op) { cierra(); if (window.__nocheEnCurso?.()) return; try { localStorage.setItem('ronquino-idioma', op.dataset.l); } catch {} location.reload(); return; }
     if (e.target.closest('.idActual')) { const ab = !s.classList.contains('abierto'); cierra(); if (ab) { s.classList.add('abierto'); s.querySelector('.idLista').hidden = false; s.querySelector('.idActual').setAttribute('aria-expanded', 'true'); } }
   }); }
-const VERSION = 'v42.50'; // v42.50: la alarma de Despertar solar sube de menos a más y llega al máximo en 10 segundos (app 5.14). v42.49:  v42.49: la alarma de Despertar solar tiene su pantalla: sol que se mueve, «Tiempo de sol cumplido», sin posponer, campanitas de golpe (app 5.13). v42.48:  v42.48: la prueba dura 1 minuto y suena con alarma de Android. v42.46:  v42.46: el aviso «han pasado 5 minutos» siempre aparece (se quita la casilla). v42.45:  v42.45: botón provisional «Prueba (30 segundos)» en Despertar solar (quitar después). v42.44:  v42.44: Despertar solar avisa con alarma de Android aunque el móvil esté bloqueado (en la app). v42.43:  v42.43: en Audios para dormir, primero «Ayuda para dormir» y el último «Dinero en calma». v42.42:  v42.42: icono de ojo sin rayas, amarillo como los otros y más alto. v42.41:  v42.41: el audio se llama «Ayuda para dormir». v42.40:  v42.40: «Calma» con su icono de ojo amarillo y del mismo tamaño que los otros audios. v42.39:  v42.39: el botón se llama «Calma» con icono de ojo amarillo, del mismo tamaño que los demás. v42.38:  v42.38: «Calma ocular» (5 min, con la música de «Sentirte querido») sustituye a «Sentirte querido» en Audios para dormir, con icono de ojo. v42.37:  v42.37: «Actualizar mi ubicación» fuera de la tarjeta. v42.36: Luz solar (modo Mañana/Atardecer, aviso 5 min, nuevo texto) y Calma ocular en Audios para dormir. v42.35: «Parcialmente nublado» arriba y «(15 minutos)» abajo. v42.34:  v42.34: texto inicial de Despertar solar (dosis diaria de luz matinal). v42.33:  v42.33: cuenta atrás con título, Parar y Pausar; se oculta «Actualizar mi ubicación». v42.32:  v42.32: Despertar solar con iconos de alba, sale y se pone, fecha de hoy y minutos en los botones. v42.31:  v42.31: el sol de Despertar solar con fondo transparente. v42.30:  v42.30: «Sincroniza tu reloj biológico»: elige el cielo y cuenta atrás de 10, 15 o 20 min. v42.29:  v42.29: botón «Despertar solar» con dibujo de sol.  v42.28: Sol matutino con sol de línea y texto más corto.  v42.27: pestaña «Sol matutino» (alba, salida y puesta del sol según tu ubicación). v42.26: v42.26: Sensibilidad (Baja, Normal, Alta y la barra) debajo del botón Fin monitoreo sueño. v42.25: en el monitoreo, el panel de No molestar se desplaza y no corta el texto de abajo. v42.24: versión web y app abajo de Inicio. v42.23: la Luna ya no silencia la música de fondo (app 5.10). v42.22: «Quitarlo ya» de la luna (app 5.9); botón «Activar» con su icono; tiempo corto en una línea. v42.21: cartel activo: icono de línea + «hasta las …» en una línea y «Quitarlo ya» debajo. v42.20: al abrir la app ya no se enciende sola una alarma apagada. v42.19: textos de Luna y Avión más cortos; iconos de línea en la cabecera de No molestar. v42.18: quitar el avión abre su pantalla y el cartel sigue «activo» hasta que se quita; «durante 1 hora» en otro renglón. v42.17: ventana del tiempo con total amarillo y centrado; luna y avión de línea en Inicio. v42.16: Luna = silencio total (app 5.8): solo suena tu despertador. v42.15: No molestar: tiempo con borde y lápiz, junto al modo; avión dice «Actívalo en la siguiente pantalla». v42.14: No molestar aclara qué pasa con las alarmas. v42.13: vuelven Música, Audios y Audio personalizado (se habían borrado sin querer). v42.12: No molestar explica Luna y Avión. v42.11: Despertadores y No molestar contraídos; tiempo y cambio en una ventana aparte. v42.10: en la web se ocultan No molestar y modo avión (solo app Android). v42.9: Despertadores y No molestar arriba en «Alarma y música», en azul. v42.8: No molestar suma: cada botón añade tiempo y abajo sale el total (hasta 24 h). v42.7: «No molestar» con tiempo como cartel propio en Alarmas (solo app Android 5.7); el botón dice Luna o Avión; luna o avión en el Inicio mientras esté puesto // v42.5: la campanita, arriba a la izquierda (no tapa el nombre) // v42.4: campanita con la hora en las baldosas «Dormir siesta» y «Alarma y música» cuando hay algo activado // v42.3: debajo de la alarma, en un renglón cada uno: «Pospuesta: suena en 5 min» y «Sonará en 23 h 53 min»; puntitos más arriba
+const VERSION = 'v42.51'; // v42.50: la alarma de Despertar solar sube de menos a más y llega al máximo en 10 segundos (app 5.14). v42.49:  v42.49: la alarma de Despertar solar tiene su pantalla: sol que se mueve, «Tiempo de sol cumplido», sin posponer, campanitas de golpe (app 5.13). v42.48:  v42.48: la prueba dura 1 minuto y suena con alarma de Android. v42.46:  v42.46: el aviso «han pasado 5 minutos» siempre aparece (se quita la casilla). v42.45:  v42.45: botón provisional «Prueba (30 segundos)» en Despertar solar (quitar después). v42.44:  v42.44: Despertar solar avisa con alarma de Android aunque el móvil esté bloqueado (en la app). v42.43:  v42.43: en Audios para dormir, primero «Ayuda para dormir» y el último «Dinero en calma». v42.42:  v42.42: icono de ojo sin rayas, amarillo como los otros y más alto. v42.41:  v42.41: el audio se llama «Ayuda para dormir». v42.40:  v42.40: «Calma» con su icono de ojo amarillo y del mismo tamaño que los otros audios. v42.39:  v42.39: el botón se llama «Calma» con icono de ojo amarillo, del mismo tamaño que los demás. v42.38:  v42.38: «Calma ocular» (5 min, con la música de «Sentirte querido») sustituye a «Sentirte querido» en Audios para dormir, con icono de ojo. v42.37:  v42.37: «Actualizar mi ubicación» fuera de la tarjeta. v42.36: Luz solar (modo Mañana/Atardecer, aviso 5 min, nuevo texto) y Calma ocular en Audios para dormir. v42.35: «Parcialmente nublado» arriba y «(15 minutos)» abajo. v42.34:  v42.34: texto inicial de Despertar solar (dosis diaria de luz matinal). v42.33:  v42.33: cuenta atrás con título, Parar y Pausar; se oculta «Actualizar mi ubicación». v42.32:  v42.32: Despertar solar con iconos de alba, sale y se pone, fecha de hoy y minutos en los botones. v42.31:  v42.31: el sol de Despertar solar con fondo transparente. v42.30:  v42.30: «Sincroniza tu reloj biológico»: elige el cielo y cuenta atrás de 10, 15 o 20 min. v42.29:  v42.29: botón «Despertar solar» con dibujo de sol.  v42.28: Sol matutino con sol de línea y texto más corto.  v42.27: pestaña «Sol matutino» (alba, salida y puesta del sol según tu ubicación). v42.26: v42.26: Sensibilidad (Baja, Normal, Alta y la barra) debajo del botón Fin monitoreo sueño. v42.25: en el monitoreo, el panel de No molestar se desplaza y no corta el texto de abajo. v42.24: versión web y app abajo de Inicio. v42.23: la Luna ya no silencia la música de fondo (app 5.10). v42.22: «Quitarlo ya» de la luna (app 5.9); botón «Activar» con su icono; tiempo corto en una línea. v42.21: cartel activo: icono de línea + «hasta las …» en una línea y «Quitarlo ya» debajo. v42.20: al abrir la app ya no se enciende sola una alarma apagada. v42.19: textos de Luna y Avión más cortos; iconos de línea en la cabecera de No molestar. v42.18: quitar el avión abre su pantalla y el cartel sigue «activo» hasta que se quita; «durante 1 hora» en otro renglón. v42.17: ventana del tiempo con total amarillo y centrado; luna y avión de línea en Inicio. v42.16: Luna = silencio total (app 5.8): solo suena tu despertador. v42.15: No molestar: tiempo con borde y lápiz, junto al modo; avión dice «Actívalo en la siguiente pantalla». v42.14: No molestar aclara qué pasa con las alarmas. v42.13: vuelven Música, Audios y Audio personalizado (se habían borrado sin querer). v42.12: No molestar explica Luna y Avión. v42.11: Despertadores y No molestar contraídos; tiempo y cambio en una ventana aparte. v42.10: en la web se ocultan No molestar y modo avión (solo app Android). v42.9: Despertadores y No molestar arriba en «Alarma y música», en azul. v42.8: No molestar suma: cada botón añade tiempo y abajo sale el total (hasta 24 h). v42.7: «No molestar» con tiempo como cartel propio en Alarmas (solo app Android 5.7); el botón dice Luna o Avión; luna o avión en el Inicio mientras esté puesto // v42.5: la campanita, arriba a la izquierda (no tapa el nombre) // v42.4: campanita con la hora en las baldosas «Dormir siesta» y «Alarma y música» cuando hay algo activado // v42.3: debajo de la alarma, en un renglón cada uno: «Pospuesta: suena en 5 min» y «Sonará en 23 h 53 min»; puntitos más arriba
 // v42.2: alarma pospuesta: «Pospuesta: sonará a las 9:00» en vez de la hora de mañana; APK 5.6
 // v42.1: al apagar una alarma que se había pospuesto, el monitoreo también se termina (y se cierra el micrófono)
 // v42.0: la alarma pospuesta vuelve a sonar de flojito a fuerte en 30 segundos (antes, de golpe)
@@ -3846,8 +3854,8 @@ window.atrasNativo = () => {
   if (!$('prep').hidden) { $('prepNo').onclick(); return true; }
   if (!$('night').hidden && $('night').classList.contains('ruidos')) { verRuidos(false); return true; } // de «Ruidos» al resumen
   if (!$('night').hidden) { $('backBtn').onclick(); return true; }
-  if (!$('luna').hidden) { show('menu'); return true; }
-  if (['home', 'siesta', 'mask', 'alarma', 'stats', 'ajustes', 'utiles', 'aprende'].some(x => !$(x).hidden)) { show('menu'); return true; }
+  if (!$('luna').hidden) { goBack(); return true; }
+  if (['home', 'siesta', 'mask', 'alarma', 'stats', 'ajustes', 'utiles', 'aprende', 'sol'].some(x => !$(x).hidden)) { goBack(); return true; }
   return true; // en el inicio, «atrás» (o el gesto desde el borde) no saca de la app
 };
 $('prepGo').onclick = async () => {
@@ -7326,7 +7334,25 @@ function estadoRed() {
   });
 }
 for (const id of ['home', 'mask']) new MutationObserver(estadoRed).observe(document.getElementById(id), {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class']});
+const NAV_BARRA = new Set(['home', 'siesta', 'mask', 'stats', 'alarma', 'ajustes', 'utiles', 'luna', 'aprende', 'sol']);
+const navPila = [];
+let navCur = null, navVolviendo = false;
+function goBack() {
+  navVolviendo = true;
+  try {
+    let prev = 'menu';
+    while (navPila.length) { const x = navPila.pop(); if (x !== navCur) { prev = x; break; } }
+    show(prev, true);
+  } finally { navVolviendo = false; }
+}
 function show(id, plegar = true) {
+  if (!navVolviendo) {
+    if (id === 'menu') navPila.length = 0;
+    else if (navCur && navCur !== id && NAV_BARRA.has(id) && (navCur === 'menu' || NAV_BARRA.has(navCur))) {
+      navPila.push(navCur);
+      if (navPila.length > 20) navPila.shift();
+    }
+  }
   if (id === 'siesta') pintaSiesta();
   if (id === 'sol') pintaSol();
   requestAnimationFrame(encajaLeyenda); // títulos que van en un renglón
@@ -7349,6 +7375,7 @@ function show(id, plegar = true) {
   document.querySelectorAll('.grande').forEach(c => grande(c, false)); // al cambiar de pantalla, sale de la pantalla completa
   try { if (AND && typeof AND.girar === 'function') AND.girar(id === 'night'); } catch {} // 📱 solo la noche se gira en horizontal
   window.scrollTo(0, 0);
+  navCur = id;
 }
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => show(b.dataset.tab));
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
@@ -7768,6 +7795,7 @@ document.querySelector('.solQ .btn[data-prueba]').onclick = () => solArrancaPrue
 $('solParar').onclick = solVuelve;
 $('solPausa').onclick = solPausa;
 const NOVEDADES = [
+  ['v42.51', '7 dic 2026', ['🧭 Arriba en todas las pantallas: botón azul para volver a la pantalla anterior, el icono de Amable Sleep y el nombre de la pantalla']],
   ['v42.50', '7 dic 2026', ['☀️ Despertar solar: el sonido de la alarma sube poco a poco y llega al máximo en 10 segundos (app 5.14)']],
   ['v42.49', '7 dic 2026', ['☀️ La alarma de Despertar solar tiene su propia pantalla: sol que se mueve, «Tiempo de sol cumplido», sin posponer y con campanitas desde el primer segundo (app 5.13)']],
   ['v42.48', '7 dic 2026', ['🧪 Despertar solar: botón de prueba de 1 minuto que suena como alarma real']],
@@ -7898,6 +7926,36 @@ if (!sesion) {
   abreCuenta('registro');
   let visto = false; try { visto = localStorage.getItem('ronquino-tour-visto') === '1'; } catch {}
   if (!visto) abreTour();
+}
+// 🧭 v42.51: barra de arriba en todas las pantallas (menos el monitoreo y la noche):
+// botón azul para volver a la anterior, el icono de la app y el nombre de la pantalla.
+const TITULOS_BARRA = {
+  home: 'Saber si ronco', siesta: 'Dormir siesta', mask: 'Dormir con quien ronca',
+  stats: 'Estadísticas', alarma: 'Alarma y música', ajustes: 'Ajustes',
+  utiles: 'Utilidades', luna: 'Habla con Luna', aprende: 'Aprende sobre el sueño', sol: 'Despertar solar'
+};
+for (const sec of document.querySelectorAll('section')) {
+  if (sec.id === 'night') continue;
+  const back = sec.querySelector('.back:not(.solo-resumen)');
+  if (!back) continue;
+  const barra = document.createElement('div'); barra.className = 'topbar';
+  back.className = 'tback';
+  back.textContent = '';
+  back.setAttribute('aria-label', 'Volver a la pantalla anterior');
+  back.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  back.onclick = goBack;
+  const ico = document.createElement('img'); ico.className = 'tlogo'; ico.src = 'icon-192.png'; ico.alt = ''; ico.width = 40; ico.height = 40;
+  const tit = document.createElement('b'); tit.className = 'ttit'; tit.textContent = TITULOS_BARRA[sec.id] || '';
+  barra.append(back, ico, tit);
+  sec.prepend(barra);
+  const h1 = sec.querySelector('h1');
+  if (h1) { // el nombre pasa a la barra: fuera el título grande para que no salga dos veces
+    const info = h1.querySelector('.hinfo');
+    const cuenta = h1.querySelector('#statN');
+    if (cuenta) { cuenta.className = 'tsub'; barra.append(cuenta); }
+    if (info) barra.append(info);
+    h1.remove();
+  }
 }
 window.__EN = {makeSaver, newNight, rachasDe, IA, Detector, DB, SR, APR, huellaMedia, noise, joinWavs, CUNAS, GUIAS, renderCunas, TLV, makeNoise, ALS, alCheck, avisoHora, live, sonarColchon, pintaSonarBtn, refuerzoTick, marcaMov, sonarNoche}; // para pruebas
 </script>
