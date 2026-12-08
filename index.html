@@ -750,6 +750,16 @@ details.hist[open] summary{margin-bottom:10px}
 .solModo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 6px;background:var(--card2);padding:4px;border-radius:12px;border:1px solid var(--line)}
 .solModo button{background:none;border:0;color:var(--muted);padding:8px 6px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer}
 .solModo button.on{background:#fbbf2426;color:#FDE68A}
+#solGraf{margin-top:12px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 10px 6px}
+.solGrafCab{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.solGrafCab b{flex:1;text-align:center;font-size:15px}
+.solGrafCab button{background:#26304D;border:0;color:#E2E8F0;border-radius:9px;min-width:30px;height:30px;font-size:16px;line-height:1;padding:0 6px}
+#solGrafX{margin-left:auto;background:transparent;color:var(--muted)}
+.solGrafLey{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:0 2px 4px}
+.solGrafLey span{display:flex;align-items:center;gap:5px}
+.solGrafLey i{width:9px;height:9px;border-radius:50%;display:inline-block}
+#solGrafSvg{width:100%;height:auto;display:block}
+.solT>div{cursor:pointer}
 .solOpt{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--muted);cursor:pointer}
 .solOpt input{accent-color:#FBBF24;width:16px;height:16px}
 .ficha p{font-size:15px;line-height:1.5;color:var(--text);margin:10px 0 0}
@@ -1517,6 +1527,11 @@ body.pl-on .wrap{padding-bottom:calc(var(--plh, 190px) + 12px)}
     <div id="solRes" hidden>
       <p class="solFecha" id="solLug"></p>
       <div class="solT"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a5 5 0 0 1 10 0z" fill="#FBBF24"/><rect x="2" y="15" width="20" height="7" rx="1" fill="#1E3A8A"/><path d="M19 9.5V3M16.5 5.5L19 3l2.5 2.5" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><small>Alba</small><b id="solAlba">--:--</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><small>Sale</small><b id="solSale">--:--</b></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a5 5 0 0 1 10 0z" fill="#FBBF24"/><rect x="2" y="15" width="20" height="7" rx="1" fill="#1E3A8A"/><path d="M19 3v6.5M16.5 7l2.5 2.5L21.5 7" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><small>Se pone</small><b id="solPone">--:--</b></div></div>
+      <div id="solGraf" hidden>
+        <div class="solGrafCab"><button type="button" id="solGrafPrev" aria-label="Mes anterior">‹</button><b id="solGrafMes"></b><button type="button" id="solGrafNext" aria-label="Mes siguiente">›</button><button type="button" id="solGrafX" aria-label="Cerrar">✕</button></div>
+        <div class="solGrafLey" id="solGrafLey"></div>
+        <svg id="solGrafSvg" viewBox="0 0 340 190" role="img" aria-label="Horas del sol"></svg>
+      </div>
       <div id="solElige">
         <div class="solModo" id="solModo"><button type="button" class="on" data-modo="manana">☀️ Mañana</button><button type="button" data-modo="atardecer">🌇 Atardecer</button></div>
         <div style="font-weight:600;margin-top:10px">¿Cómo está el cielo hoy?</div>
@@ -1978,7 +1993,7 @@ if (TRAD) {
     if (op) { cierra(); if (window.__nocheEnCurso?.()) return; try { localStorage.setItem('ronquino-idioma', op.dataset.l); } catch {} location.reload(); return; }
     if (e.target.closest('.idActual')) { const ab = !s.classList.contains('abierto'); cierra(); if (ab) { s.classList.add('abierto'); s.querySelector('.idLista').hidden = false; s.querySelector('.idActual').setAttribute('aria-expanded', 'true'); } }
   }); }
-const VERSION = 'v42.69';
+const VERSION = 'v42.70';
 let rest = null; // 🛋️ descanso sin dormir (v42.55)
 let descVista = 'elige'; // v42.61: qué se ve en Descanso (elige | siesta)
 let nsdr = null; // v42.62: meditación grabada sonando // v42.50: la alarma de Despertar solar sube de menos a más y llega al máximo en 10 segundos (app 5.14). v42.49:  v42.49: la alarma de Despertar solar tiene su pantalla: sol que se mueve, «Tiempo de sol cumplido», sin posponer, campanitas de golpe (app 5.13). v42.48:  v42.48: la prueba dura 1 minuto y suena con alarma de Android. v42.46:  v42.46: el aviso «han pasado 5 minutos» siempre aparece (se quita la casilla). v42.45:  v42.45: botón provisional «Prueba (30 segundos)» en Despertar solar (quitar después). v42.44:  v42.44: Despertar solar avisa con alarma de Android aunque el móvil esté bloqueado (en la app). v42.43:  v42.43: en Audios para dormir, primero «Ayuda para dormir» y el último «Dinero en calma». v42.42:  v42.42: icono de ojo sin rayas, amarillo como los otros y más alto. v42.41:  v42.41: el audio se llama «Ayuda para dormir». v42.40:  v42.40: «Calma» con su icono de ojo amarillo y del mismo tamaño que los otros audios. v42.39:  v42.39: el botón se llama «Calma» con icono de ojo amarillo, del mismo tamaño que los demás. v42.38:  v42.38: «Calma ocular» (5 min, con la música de «Sentirte querido») sustituye a «Sentirte querido» en Audios para dormir, con icono de ojo. v42.37:  v42.37: «Actualizar mi ubicación» fuera de la tarjeta. v42.36: Luz solar (modo Mañana/Atardecer, aviso 5 min, nuevo texto) y Calma ocular en Audios para dormir. v42.35: «Parcialmente nublado» arriba y «(15 minutos)» abajo. v42.34:  v42.34: texto inicial de Despertar solar (dosis diaria de luz matinal). v42.33:  v42.33: cuenta atrás con título, Parar y Pausar; se oculta «Actualizar mi ubicación». v42.32:  v42.32: Despertar solar con iconos de alba, sale y se pone, fecha de hoy y minutos en los botones. v42.31:  v42.31: el sol de Despertar solar con fondo transparente. v42.30:  v42.30: «Sincroniza tu reloj biológico»: elige el cielo y cuenta atrás de 10, 15 o 20 min. v42.29:  v42.29: botón «Despertar solar» con dibujo de sol.  v42.28: Sol matutino con sol de línea y texto más corto.  v42.27: pestaña «Sol matutino» (alba, salida y puesta del sol según tu ubicación). v42.26: v42.26: Sensibilidad (Baja, Normal, Alta y la barra) debajo del botón Fin monitoreo sueño. v42.25: en el monitoreo, el panel de No molestar se desplaza y no corta el texto de abajo. v42.24: versión web y app abajo de Inicio. v42.23: la Luna ya no silencia la música de fondo (app 5.10). v42.22: «Quitarlo ya» de la luna (app 5.9); botón «Activar» con su icono; tiempo corto en una línea. v42.21: cartel activo: icono de línea + «hasta las …» en una línea y «Quitarlo ya» debajo. v42.20: al abrir la app ya no se enciende sola una alarma apagada. v42.19: textos de Luna y Avión más cortos; iconos de línea en la cabecera de No molestar. v42.18: quitar el avión abre su pantalla y el cartel sigue «activo» hasta que se quita; «durante 1 hora» en otro renglón. v42.17: ventana del tiempo con total amarillo y centrado; luna y avión de línea en Inicio. v42.16: Luna = silencio total (app 5.8): solo suena tu despertador. v42.15: No molestar: tiempo con borde y lápiz, junto al modo; avión dice «Actívalo en la siguiente pantalla». v42.14: No molestar aclara qué pasa con las alarmas. v42.13: vuelven Música, Audios y Audio personalizado (se habían borrado sin querer). v42.12: No molestar explica Luna y Avión. v42.11: Despertadores y No molestar contraídos; tiempo y cambio en una ventana aparte. v42.10: en la web se ocultan No molestar y modo avión (solo app Android). v42.9: Despertadores y No molestar arriba en «Alarma y música», en azul. v42.8: No molestar suma: cada botón añade tiempo y abajo sale el total (hasta 24 h). v42.7: «No molestar» con tiempo como cartel propio en Alarmas (solo app Android 5.7); el botón dice Luna o Avión; luna o avión en el Inicio mientras esté puesto // v42.5: la campanita, arriba a la izquierda (no tapa el nombre) // v42.4: campanita con la hora en las baldosas «Dormir siesta» y «Alarma y música» cuando hay algo activado // v42.3: debajo de la alarma, en un renglón cada uno: «Pospuesta: suena en 5 min» y «Sonará en 23 h 53 min»; puntitos más arriba
@@ -7969,12 +7984,85 @@ async function solPintaUbicacion(lat, lon) {
     solPintaUbi(lat, lon, n);
   } catch {}
 }
+// v42.70: gráfico de Alba, Sale y Se pone, con el mes anterior, el actual y el siguiente
+let solGrafMes = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let solGrafSel = 'alba';
+const SOL_GRAF_COL = { alba: '#FBBF24', sale: '#FB923C', pone: '#A78BFA' };
+const SOL_GRAF_NOM = { alba: 'Alba', sale: 'Sale', pone: 'Se pone' };
+function solGrafDatos() {
+  let pos = null; try { pos = JSON.parse(localStorage.getItem('ronquino-solpos') || 'null'); } catch {}
+  if (!pos || !isFinite(pos.lat) || !isFinite(pos.lon)) return null;
+  const y = solGrafMes.getFullYear(), m = solGrafMes.getMonth();
+  const from = new Date(y, m - 1, 1), to = new Date(y, m + 2, 0), out = [];
+  for (const d = new Date(from); d <= to; d.setDate(d.getDate() + 1)) {
+    const h = solHoras(pos.lat, pos.lon, new Date(d));
+    const v = x => x ? x.getHours() + x.getMinutes() / 60 + x.getSeconds() / 3600 : null;
+    out.push({ d: new Date(d), alba: v(h.alba), sale: v(h.sale), pone: v(h.pone) });
+  }
+  return out;
+}
+function solGrafPinta() {
+  const data = solGrafDatos(); if (!data) return;
+  const W = 340, H = 190, L = 38, R = 8, T = 10, B = 24;
+  const vals = []; for (const x of data) for (const k of ['alba', 'sale', 'pone']) if (x[k] != null) vals.push(x[k]);
+  if (!vals.length) return;
+  let mn = Math.min(...vals), mx = Math.max(...vals);
+  mn = Math.floor(mn * 2) / 2 - 0.5; mx = Math.ceil(mx * 2) / 2 + 0.5;
+  const n = data.length, X = i => L + (W - L - R) * i / Math.max(1, n - 1);
+  const Y = v => T + (mx - v) / (mx - mn) * (H - T - B);
+  let s = '';
+  for (let k = 0; k <= 4; k++) {
+    const v = mn + (mx - mn) * k / 4, yy = Y(v);
+    let hh = Math.floor(v), mm = Math.round((v - hh) * 60); if (mm === 60) { hh++; mm = 0; }
+    s += '<line x1="' + L + '" y1="' + yy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + yy.toFixed(1) + '" stroke="#26304D" stroke-width="1"/>'
+      + '<text x="' + (L - 4) + '" y="' + (yy + 3).toFixed(1) + '" text-anchor="end" font-size="9" fill="#94A3B8">' + String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + '</text>';
+  }
+  let start = 0;
+  for (let i = 1; i <= n; i++) {
+    if (i === n || data[i].d.getMonth() !== data[start].d.getMonth()) {
+      const a = X(start), b = X(i - 1), c = (a + b) / 2;
+      let nom = data[start].d.toLocaleDateString('es-ES', { month: 'short' }).replace('.', '');
+      nom = nom.charAt(0).toUpperCase() + nom.slice(1);
+      s += '<text x="' + c.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="#94A3B8">' + nom + '</text>';
+      if (start > 0) s += '<line x1="' + a.toFixed(1) + '" y1="' + T + '" x2="' + a.toFixed(1) + '" y2="' + (H - B) + '" stroke="#334155" stroke-dasharray="2 3"/>';
+      start = i;
+    }
+  }
+  for (const k of ['alba', 'sale', 'pone']) {
+    let seg = [];
+    const draw = () => {
+      if (seg.length > 1) s += '<polyline points="' + seg.join(' ') + '" fill="none" stroke="' + SOL_GRAF_COL[k] + '" stroke-width="' + (solGrafSel === k ? 2.8 : 1.4) + '" stroke-opacity="' + (solGrafSel === k ? 1 : 0.5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+      seg = [];
+    };
+    for (let i = 0; i < n; i++) { const v = data[i][k]; if (v == null) { draw(); continue; } seg.push(X(i).toFixed(1) + ',' + Y(v).toFixed(1)); }
+    draw();
+  }
+  $('solGrafSvg').innerHTML = s;
+  { const mm = solGrafMes.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }); $('solGrafMes').textContent = mm.charAt(0).toUpperCase() + mm.slice(1); }
+  $('solGrafLey').innerHTML = ['alba', 'sale', 'pone'].map(k => '<span style="' + (solGrafSel === k ? 'color:var(--text);font-weight:700' : '') + '"><i style="background:' + SOL_GRAF_COL[k] + '"></i>' + SOL_GRAF_NOM[k] + '</span>').join('');
+}
+function solGrafAbre(sel) {
+  solGrafSel = sel || solGrafSel;
+  $('solGraf').hidden = false;
+  solGrafPinta();
+}
+document.querySelectorAll('#solRes .solT > div').forEach((box, i) => {
+  const k = ['alba', 'sale', 'pone'][i]; if (!k) return;
+  box.setAttribute('role', 'button'); box.setAttribute('tabindex', '0');
+  box.onclick = () => solGrafAbre(k);
+});
+$('solGrafPrev').onclick = () => { solGrafMes = new Date(solGrafMes.getFullYear(), solGrafMes.getMonth() - 1, 1); solGrafPinta(); };
+$('solGrafNext').onclick = () => { solGrafMes = new Date(solGrafMes.getFullYear(), solGrafMes.getMonth() + 1, 1); solGrafPinta(); };
+$('solGrafX').onclick = () => { $('solGraf').hidden = true; };
 function solMuestra(lat, lon) {
   const h = solHoras(lat, lon, new Date());
   $('solAlba').textContent = solHM(h.alba); $('solSale').textContent = solHM(h.sale); $('solPone').textContent = solHM(h.pone);
-  $('solLug').textContent = 'Hoy, ' + new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  { const d = new Date(), sem = d.toLocaleDateString('es-ES', { weekday: 'long' });
+    let mes = d.toLocaleDateString('es-ES', { month: 'short' }).replace('.', ''); mes = mes.charAt(0).toUpperCase() + mes.slice(1);
+    $('solLug').textContent = 'Hoy ' + sem + ' ' + d.getDate() + ' - ' + mes + ' - ' + d.getFullYear(); }
   $('solPide').hidden = true; $('solRes').hidden = false;
   solPintaUbicacion(lat, lon);
+  if (!$('solGraf').hidden) solGrafPinta();
 }
 const solAlarma = min => { try { if (typeof AND.siestaSol === 'function') AND.siestaSol(min, 'campanitas', 10); else AND.siesta(min, ALS.siesta.son, ALS.siesta.sub); } catch {} }; // app 5.13+: pantalla propia del sol
 const solCancela = () => { try { if (typeof AND.cancelarSol === 'function') AND.cancelarSol(); AND.cancelarSiesta(); } catch {} };
@@ -8056,6 +8144,7 @@ document.querySelectorAll('.solQ .btn[data-m]').forEach(b => b.onclick = () => s
 $('solParar').onclick = solVuelve;
 $('solPausa').onclick = solPausa;
 const NOVEDADES = [
+  ['v42.70', '8 dic 2026', ['☀️ Despertar solar: la fecha en corto («Hoy martes 8 - Dic - 2026») y, al tocar Alba, Sale o Se pone, un gráfico con el mes anterior, el actual y el siguiente']],
   ['v42.69', '8 dic 2026', ['☀️ Despertar solar: el botón de la ubicación dice también tu ciudad']],
   ['v42.68', '7 dic 2026', ['📚 Aprende sobre el sueño: nuevo orden de las fichas (café al principio; horas y fases al final; la ducha antes de dormir de lado)']],
   ['v42.67', '7 dic 2026', ['📚 Aprende sobre el sueño: fichas ordenadas de la mañana a la noche y nueva ficha «Ducha antes de dormir»']],
