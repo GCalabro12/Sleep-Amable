@@ -2061,7 +2061,7 @@ if (TRAD) {
     if (op) { cierra(); if (window.__nocheEnCurso?.()) return; try { localStorage.setItem('ronquino-idioma', op.dataset.l); } catch {} location.reload(); return; }
     if (e.target.closest('.idActual')) { const ab = !s.classList.contains('abierto'); cierra(); if (ab) { s.classList.add('abierto'); s.querySelector('.idLista').hidden = false; s.querySelector('.idActual').setAttribute('aria-expanded', 'true'); } }
   }); }
-const VERSION = 'v42.79';
+const VERSION = 'v42.80';
 let rest = null; // 🛋️ descanso sin dormir (v42.55)
 let descVista = 'elige'; // v42.61: qué se ve en Descanso (elige | siesta)
 let nsdr = null; // v42.62: meditación grabada sonando // v42.50: la alarma de Despertar solar sube de menos a más y llega al máximo en 10 segundos (app 5.14). v42.49:  v42.49: la alarma de Despertar solar tiene su pantalla: sol que se mueve, «Tiempo de sol cumplido», sin posponer, campanitas de golpe (app 5.13). v42.48:  v42.48: la prueba dura 1 minuto y suena con alarma de Android. v42.46:  v42.46: el aviso «han pasado 5 minutos» siempre aparece (se quita la casilla). v42.45:  v42.45: botón provisional «Prueba (30 segundos)» en Despertar solar (quitar después). v42.44:  v42.44: Despertar solar avisa con alarma de Android aunque el móvil esté bloqueado (en la app). v42.43:  v42.43: en Audios para dormir, primero «Ayuda para dormir» y el último «Dinero en calma». v42.42:  v42.42: icono de ojo sin rayas, amarillo como los otros y más alto. v42.41:  v42.41: el audio se llama «Ayuda para dormir». v42.40:  v42.40: «Calma» con su icono de ojo amarillo y del mismo tamaño que los otros audios. v42.39:  v42.39: el botón se llama «Calma» con icono de ojo amarillo, del mismo tamaño que los demás. v42.38:  v42.38: «Calma ocular» (5 min, con la música de «Sentirte querido») sustituye a «Sentirte querido» en Audios para dormir, con icono de ojo. v42.37:  v42.37: «Actualizar mi ubicación» fuera de la tarjeta. v42.36: Luz solar (modo Mañana/Atardecer, aviso 5 min, nuevo texto) y Calma ocular en Audios para dormir. v42.35: «Parcialmente nublado» arriba y «(15 minutos)» abajo. v42.34:  v42.34: texto inicial de Despertar solar (dosis diaria de luz matinal). v42.33:  v42.33: cuenta atrás con título, Parar y Pausar; se oculta «Actualizar mi ubicación». v42.32:  v42.32: Despertar solar con iconos de alba, sale y se pone, fecha de hoy y minutos en los botones. v42.31:  v42.31: el sol de Despertar solar con fondo transparente. v42.30:  v42.30: «Sincroniza tu reloj biológico»: elige el cielo y cuenta atrás de 10, 15 o 20 min. v42.29:  v42.29: botón «Despertar solar» con dibujo de sol.  v42.28: Sol matutino con sol de línea y texto más corto.  v42.27: pestaña «Sol matutino» (alba, salida y puesta del sol según tu ubicación). v42.26: v42.26: Sensibilidad (Baja, Normal, Alta y la barra) debajo del botón Fin monitoreo sueño. v42.25: en el monitoreo, el panel de No molestar se desplaza y no corta el texto de abajo. v42.24: versión web y app abajo de Inicio. v42.23: la Luna ya no silencia la música de fondo (app 5.10). v42.22: «Quitarlo ya» de la luna (app 5.9); botón «Activar» con su icono; tiempo corto en una línea. v42.21: cartel activo: icono de línea + «hasta las …» en una línea y «Quitarlo ya» debajo. v42.20: al abrir la app ya no se enciende sola una alarma apagada. v42.19: textos de Luna y Avión más cortos; iconos de línea en la cabecera de No molestar. v42.18: quitar el avión abre su pantalla y el cartel sigue «activo» hasta que se quita; «durante 1 hora» en otro renglón. v42.17: ventana del tiempo con total amarillo y centrado; luna y avión de línea en Inicio. v42.16: Luna = silencio total (app 5.8): solo suena tu despertador. v42.15: No molestar: tiempo con borde y lápiz, junto al modo; avión dice «Actívalo en la siguiente pantalla». v42.14: No molestar aclara qué pasa con las alarmas. v42.13: vuelven Música, Audios y Audio personalizado (se habían borrado sin querer). v42.12: No molestar explica Luna y Avión. v42.11: Despertadores y No molestar contraídos; tiempo y cambio en una ventana aparte. v42.10: en la web se ocultan No molestar y modo avión (solo app Android). v42.9: Despertadores y No molestar arriba en «Alarma y música», en azul. v42.8: No molestar suma: cada botón añade tiempo y abajo sale el total (hasta 24 h). v42.7: «No molestar» con tiempo como cartel propio en Alarmas (solo app Android 5.7); el botón dice Luna o Avión; luna o avión en el Inicio mientras esté puesto // v42.5: la campanita, arriba a la izquierda (no tapa el nombre) // v42.4: campanita con la hora en las baldosas «Dormir siesta» y «Alarma y música» cuando hay algo activado // v42.3: debajo de la alarma, en un renglón cada uno: «Pospuesta: suena en 5 min» y «Sonará en 23 h 53 min»; puntitos más arriba
@@ -4024,9 +4024,9 @@ const CUNAS = [ // {id, icon, name, file} — hechas con Suno (workspace «Canci
 // 🎧 Relajaciones guiadas (en «Música para dormir»): la voz de Gustavo con «Mar en calma» de fondo. Suenan enteras una vez (ya traen su fundido).
 const ICO_OJO = '<svg class="icosvg" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16 C5.5 4.5 26.5 4.5 29 16 C26.5 27.5 5.5 27.5 3 16 Z" fill="#FFCC4D"/><circle cx="16" cy="16" r="6.4" fill="#92400E"/><circle cx="18.2" cy="13.6" r="1.8" fill="#FFFBEB"/></svg>';
 const GUIAS = [ // {id, icon, name, min, file}
-  {id: 'g-ocular', icon: '👁️', svg: ICO_OJO, name: 'Ayuda para dormir', min: 5, dur: '5 min', file: 'audios/calma-ocular.mp3', guia: true},
-  {id: 'g-seguro', icon: '😌', name: 'Seguro y sin miedo', min: 6, file: 'audios/seguro-sin-miedo.mp3', guia: true},
-  {id: 'g-dinero', icon: '💰', name: 'Dinero en calma', min: 13, file: 'audios/dinero-en-calma.mp3', guia: true}
+  {id: 'g-ocular', icon: '👁️', svg: ICO_OJO, name: L('Ayuda para dormir', 'Help to sleep', 'Ajuda para dormir'), min: 5, dur: '5 min', file: 'audios/calma-ocular.mp3', fileEn: 'audios/calma-ocular-en.mp3', guia: true},
+  {id: 'g-seguro', icon: '😌', name: L('Seguro y sin miedo', 'Safe and unafraid', 'Seguro e sem medo'), min: 6, file: 'audios/seguro-sin-miedo.mp3', fileEn: 'audios/seguro-sin-miedo-en.mp3', guia: true},
+  {id: 'g-dinero', icon: '💰', name: L('Dinero en calma', 'Calm money', 'Dinheiro em calma'), min: 13, file: 'audios/dinero-en-calma.mp3', fileEn: 'audios/dinero-en-calma-en.mp3', guia: true}
 ];
 // ✍️ Audio personalizado (cartel propio en «Alarma y música» y en el monitoreo): la persona pega un texto y la app se lo repite 5 minutos con música suave de fondo
 const TL_C = {id: 'tl', icon: '✍️', name: 'Audio personalizado', min: 5, file: 'audios/fondo-texto.mp3', guia: true, tl: true};
@@ -4046,7 +4046,7 @@ const cunaSel = () => [...CUNAS, ...GUIAS, ...(TL.txt.trim() ? [TL_C] : [])].fin
 let cunaPrev = null; // {id, au}
 function playCunaPrev(x) {
   stopCunaPrev();
-  const au = new Audio(x.file || (noise.urls[x.noise] ||= makeNoise(x.noise)));
+  const au = new Audio((EN && x.fileEn) ? x.fileEn : (x.file || (noise.urls[x.noise] ||= makeNoise(x.noise))));
   au.loop = !x.guia; au.volume = cunaVol;
   au.onerror = () => { if (cunaPrev?.au === au) { cunaPrev = null; toast('🎙️ Audio pendiente de grabación'); renderCunas(); } };
   au.play().catch(() => {});
@@ -4129,7 +4129,7 @@ function sinBotonAuric() {
 }
 function playCuna(c) {
   sinBotonAuric();
-  const au = new Audio(c.file || (noise.urls[c.noise] ||= makeNoise(c.noise))); au.loop = !c.guia; au.volume = musVol(c);
+  const au = new Audio((EN && c.fileEn) ? c.fileEn : (c.file || (noise.urls[c.noise] ||= makeNoise(c.noise)))); au.loop = !c.guia; au.volume = musVol(c);
   au.onerror = () => { if (MUS.au === au) { musPara(false); toast('🎙️ Audio pendiente de grabación'); } };
   au.play().catch(() => {});
   live.cuna = {au, c, played: 0, last: Date.now(), paused: false};
@@ -4246,7 +4246,7 @@ function musPara(suave) {
 function musToca(c) {
   if (MUS.c?.id === c.id) { musPara(true); return; } // otro toque a la que suena: se para
   musPara(false); stopCunaPrev(); sinBotonAuric();
-  const au = new Audio(c.file || (noise.urls[c.noise] ||= makeNoise(c.noise))); au.loop = !c.guia; au.volume = musVol(c);
+  const au = new Audio((EN && c.fileEn) ? c.fileEn : (c.file || (noise.urls[c.noise] ||= makeNoise(c.noise)))); au.loop = !c.guia; au.volume = musVol(c);
   au.onerror = () => { if (MUS.au === au) { musPara(false); toast('🎙️ Audio pendiente de grabación'); } };
   au.play().catch(() => {});
   AND?.ruido(true); // en la app Android: sigue sonando con la pantalla apagada (servicio de reproducción)
@@ -8243,6 +8243,7 @@ document.querySelectorAll('.solQ .btn[data-m]').forEach(b => b.onclick = () => s
 $('solParar').onclick = solVuelve;
 $('solPausa').onclick = solPausa;
 const NOVEDADES = [
+  ['v42.80', '9 dic 2026', ['🎧 Audios para dormir en inglés: «Ayuda para dormir», «Seguro y sin miedo» y «Dinero en calma», con la misma voz natural']],
   ['v42.79', '9 dic 2026', ['⚙️ Se quita también el botón Ajustes de la pantalla de inicio: queda solo el menú ☰']],
   ['v42.78', '9 dic 2026', ['🌐 Inglés: los textos nuevos de Descanso y Despertar solar ya salen traducidos']],
   ['v42.77', '9 dic 2026', ['⚙️ Ajustes pasa a un menú ☰ arriba a la derecha; se quita el botón de abajo y la versión se queda abajo']],
