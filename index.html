@@ -638,7 +638,12 @@ body.pl-on #toast{bottom:auto;top:42%;transform:translate(-50%,-50%)} /* con el 
 .rsD span{font-size:10px;color:var(--muted)}
 .rsCal{display:flex;gap:5px;align-items:flex-start;overflow-x:auto;padding-bottom:2px}
 .rsPer{font-size:11.5px;line-height:1.35;color:var(--muted);margin:0 0 6px;text-align:center}
-.rsDias{display:grid;grid-template-rows:repeat(7,13px);gap:4px;font-size:9px;line-height:13px;color:var(--muted);text-align:right;flex:none}
+.rsDias{display:grid;grid-template-rows:repeat(7,13px);gap:4px;font-size:9px;line-height:13px;color:var(--muted);text-align:right;flex:none;padding-top:24px}
+.rsCol{flex:none}
+.rsMeses{display:flex;gap:4px;height:24px;align-items:flex-end}
+.rsMes{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;height:24px}
+.rsMesLbl{font-size:9.5px;font-weight:600;color:#A78BFA;line-height:1.1;white-space:nowrap;margin-bottom:2px}
+.rsMesLlave{display:block;width:100%;height:7px;border:1.5px solid #A78BFA;border-bottom:0;border-radius:7px 7px 0 0;box-sizing:border-box}
 .rsGrid{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:4px;flex:none}
 .rsd{width:13px;height:13px;border-radius:3px;background:#1B2440;border:1px solid #26304D;padding:0;display:block;cursor:pointer}
 .rsd.r1{background:#FBBF2455;border-color:#FBBF2488}
@@ -2104,7 +2109,7 @@ if (TRAD) {
     if (op) { cierra(); if (window.__nocheEnCurso?.()) return; try { localStorage.setItem('ronquino-idioma', op.dataset.l); } catch {} location.reload(); return; }
     if (e.target.closest('.idActual')) { const ab = !s.classList.contains('abierto'); cierra(); if (ab) { s.classList.add('abierto'); s.querySelector('.idLista').hidden = false; s.querySelector('.idActual').setAttribute('aria-expanded', 'true'); } }
   }); }
-const VERSION = 'v42.93';
+const VERSION = 'v42.94';
 let rest = null; // 🛋️ descanso sin dormir (v42.55)
 let descVista = 'elige'; // v42.61: qué se ve en Descanso (elige | siesta)
 let nsdr = null; // v42.62: meditación grabada sonando // v42.50: la alarma de Despertar solar sube de menos a más y llega al máximo en 10 segundos (app 5.14). v42.49:  v42.49: la alarma de Despertar solar tiene su pantalla: sol que se mueve, «Tiempo de sol cumplido», sin posponer, campanitas de golpe (app 5.13). v42.48:  v42.48: la prueba dura 1 minuto y suena con alarma de Android. v42.46:  v42.46: el aviso «han pasado 5 minutos» siempre aparece (se quita la casilla). v42.45:  v42.45: botón provisional «Prueba (30 segundos)» en Despertar solar (quitar después). v42.44:  v42.44: Despertar solar avisa con alarma de Android aunque el móvil esté bloqueado (en la app). v42.43:  v42.43: en Audios para dormir, primero «Ayuda para dormir» y el último «Dinero en calma». v42.42:  v42.42: icono de ojo sin rayas, amarillo como los otros y más alto. v42.41:  v42.41: el audio se llama «Ayuda para dormir». v42.40:  v42.40: «Calma» con su icono de ojo amarillo y del mismo tamaño que los otros audios. v42.39:  v42.39: el botón se llama «Calma» con icono de ojo amarillo, del mismo tamaño que los demás. v42.38:  v42.38: «Calma ocular» (5 min, con la música de «Sentirte querido») sustituye a «Sentirte querido» en Audios para dormir, con icono de ojo. v42.37:  v42.37: «Actualizar mi ubicación» fuera de la tarjeta. v42.36: Luz solar (modo Mañana/Atardecer, aviso 5 min, nuevo texto) y Calma ocular en Audios para dormir. v42.35: «Parcialmente nublado» arriba y «(15 minutos)» abajo. v42.34:  v42.34: texto inicial de Despertar solar (dosis diaria de luz matinal). v42.33:  v42.33: cuenta atrás con título, Parar y Pausar; se oculta «Actualizar mi ubicación». v42.32:  v42.32: Despertar solar con iconos de alba, sale y se pone, fecha de hoy y minutos en los botones. v42.31:  v42.31: el sol de Despertar solar con fondo transparente. v42.30:  v42.30: «Sincroniza tu reloj biológico»: elige el cielo y cuenta atrás de 10, 15 o 20 min. v42.29:  v42.29: botón «Despertar solar» con dibujo de sol.  v42.28: Sol matutino con sol de línea y texto más corto.  v42.27: pestaña «Sol matutino» (alba, salida y puesta del sol según tu ubicación). v42.26: v42.26: Sensibilidad (Baja, Normal, Alta y la barra) debajo del botón Fin monitoreo sueño. v42.25: en el monitoreo, el panel de No molestar se desplaza y no corta el texto de abajo. v42.24: versión web y app abajo de Inicio. v42.23: la Luna ya no silencia la música de fondo (app 5.10). v42.22: «Quitarlo ya» de la luna (app 5.9); botón «Activar» con su icono; tiempo corto en una línea. v42.21: cartel activo: icono de línea + «hasta las …» en una línea y «Quitarlo ya» debajo. v42.20: al abrir la app ya no se enciende sola una alarma apagada. v42.19: textos de Luna y Avión más cortos; iconos de línea en la cabecera de No molestar. v42.18: quitar el avión abre su pantalla y el cartel sigue «activo» hasta que se quita; «durante 1 hora» en otro renglón. v42.17: ventana del tiempo con total amarillo y centrado; luna y avión de línea en Inicio. v42.16: Luna = silencio total (app 5.8): solo suena tu despertador. v42.15: No molestar: tiempo con borde y lápiz, junto al modo; avión dice «Actívalo en la siguiente pantalla». v42.14: No molestar aclara qué pasa con las alarmas. v42.13: vuelven Música, Audios y Audio personalizado (se habían borrado sin querer). v42.12: No molestar explica Luna y Avión. v42.11: Despertadores y No molestar contraídos; tiempo y cambio en una ventana aparte. v42.10: en la web se ocultan No molestar y modo avión (solo app Android). v42.9: Despertadores y No molestar arriba en «Alarma y música», en azul. v42.8: No molestar suma: cada botón añade tiempo y abajo sale el total (hasta 24 h). v42.7: «No molestar» con tiempo como cartel propio en Alarmas (solo app Android 5.7); el botón dice Luna o Avión; luna o avión en el Inicio mientras esté puesto // v42.5: la campanita, arriba a la izquierda (no tapa el nombre) // v42.4: campanita con la hora en las baldosas «Dormir siesta» y «Alarma y música» cuando hay algo activado // v42.3: debajo de la alarma, en un renglón cada uno: «Pospuesta: suena en 5 min» y «Sonará en 23 h 53 min»; puntitos más arriba
@@ -8310,6 +8315,22 @@ function pintaRegSol(boxId) {
   const hoyLbl = hoy.toLocaleDateString(LOC, {day: 'numeric', month: 'short', year: 'numeric'});
   const diasSem = [];
   for (let i = 0; i < 7; i++) { const d = new Date(ini); d.setDate(ini.getDate() + i); diasSem.push(d.toLocaleDateString(LOC, {weekday: 'narrow'})); }
+  const meses = [];
+  { let mk = '', c0 = 0;
+    for (let c = 0; c < SEM; c++) {
+      const d = new Date(ini); d.setDate(ini.getDate() + c * 7 + 3);
+      const k = solDiaKey(d).slice(0, 7);
+      if (k !== mk) { if (mk) meses.push({k: mk, n: c - c0}); mk = k; c0 = c; }
+    }
+    if (mk) meses.push({k: mk, n: SEM - c0});
+    const mES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    for (const g of meses) {
+      const [y, mm] = g.k.split('-'); const d = new Date(+y, +mm - 1, 1);
+      let s = (!EN && !PT) ? mES[+mm - 1] : d.toLocaleDateString(LOC, {month: 'short'}).replace('.', '');
+      if (EN || PT) s = s.charAt(0).toUpperCase() + s.slice(1);
+      g.lbl = s + ' ' + String(y).slice(-2);
+    }
+  }
   box.innerHTML = `
     ${totalDias ? '' : `<div class="rsVacio">${L('Aún no hay días registrados. Empieza una sesión de Despertar solar y aparecerá aquí.', 'No days recorded yet. Start a Morning sun session and it will appear here.', 'Ainda não há dias registrados. Comece uma sessão de Despertar solar e aparecerá aqui.')}</div>`}
     <div class="rsTop">
@@ -8321,7 +8342,10 @@ function pintaRegSol(boxId) {
     <div class="rsPer">${L('Últimos 4 meses (16 semanas)', 'Last 4 months (16 weeks)', 'Últimos 4 meses (16 semanas)')} · ${esc(iniLbl)} – ${esc(hoyLbl)}</div>
     <div class="rsCal">
       <div class="rsDias">${diasSem.map(x => `<span>${esc(x)}</span>`).join('')}</div>
-      <div class="rsGrid">${celdas}</div>
+      <div class="rsCol">
+        <div class="rsMeses">${meses.map(g => `<div class="rsMes" style="width:${g.n * 13 + (g.n - 1) * 4}px"><span class="rsMesLbl">${esc(g.lbl)}</span><span class="rsMesLlave"></span></div>`).join('')}</div>
+        <div class="rsGrid">${celdas}</div>
+      </div>
     </div>
     <div class="rsLey"><span><i class="r1"></i>10 min</span><span><i class="r2"></i>15 min</span><span><i class="r3"></i>20 min</span></div>
     <div class="rsDet">${L('Toca un día para ver el detalle.', 'Tap a day to see the details.', 'Toque num dia para ver o detalhe.')}</div>
@@ -8440,6 +8464,7 @@ $('solRegBtn').onclick = () => {
 };
 $('solPausa').onclick = solPausa;
 const NOVEDADES = [
+  ['v42.94', '19 dic 2026', ['🗓️ Ver registro: encima del calendario salen los meses (sep 26, oct 26, nov 26, dic 26) con una llave en cada grupo de columnas']],
   ['v42.93', '19 dic 2026', ['☀️ Ver registro: debajo de los cuatro cuadritos pone qué periodo es el calendario y las fechas que abarca']],
   ['v42.92', '19 dic 2026', ['☀️ Despertar solar: nuevo registro de los días que haces tu dosis de luz, con un calendario en «Ver registro» y en Estadísticas', '📊 Estadísticas: «Qué te hace roncar más» pasa dentro de «Tus minutos roncando» y los bordes se ven más marcados']],
   ['v42.91', '15 dic 2026', ['😴 En la siesta en marcha pone «Dentro de X minutos» en vez de la hora exacta de la alarma']],
